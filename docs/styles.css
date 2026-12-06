@@ -126,17 +126,17 @@
 }
 
 
-#textureImgs {
+.textureImgs {
   max-width: 100%;
 }
-#textureImgs .textureImg {
+.textureImgs .textureImg {
   max-width: 500px;
   display: inline-block;
   padding-top: 10px;
   padding-right: 10px;
   vertical-align: top;
 }
-#textureImgs .textureImg span {
+.textureImgs .textureImg span {
   margin: 10px;
   display: block;
 }
@@ -205,7 +205,7 @@
   display: block;
 }
 
-#code {
+.code {
   max-width: 100%;
   background: #cccccc;
   font-family:"Consolas",monospaced;
@@ -222,7 +222,7 @@
 }
 
 
-#productLogo {
+.productLogo {
   border-style: double;
 }
 

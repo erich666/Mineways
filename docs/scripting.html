@@ -133,7 +133,7 @@
 
 		Model files have first lines such as:
 		<P>
-<div id="code">
+<div class="code">
 # Wavefront OBJ file made by Mineways<br>
 #VRML V2.0 utf8<br>
 # Minecraft world: beta test world<br>
@@ -355,7 +355,7 @@ Booleans. Boolean values are set as YES/yes/TRUE/true/1; anything else found for
 
 Here is an example of a script using the commands above.
 <P>
-<div id="code">
+<div class="code">
 Minecraft world: My Cool World<br>
 Culling scheme: no glass<br>
 Terrain file name: C:\Users\erich\Desktop\Mineways\terrainExt_DokuLight.png<br>
@@ -378,7 +378,7 @@ Because it's a powerful system that can itself create files, the script file is 
 Even with error checking, it's definitely possible to set combinations that may crash Mineways, as there are complex interactions between systems and especially between blocks and some combinations are simply illegal. If things get wedged, just restart Mineways, which always resets its defaults to a known good state.
 <P>
 
-<TABLE id="scriptingTable" border="1">
+<TABLE class="scriptingTable" border="1">
 <tr>
 <td WIDTH="50%">
 <B>Script command syntax</B>
@@ -510,7 +510,7 @@ This command has a dramatic effect: it closes the program! This can be useful if
 
 Here is an example of a script using the commands above.
 <P>
-<div id="code">
+<div class="code">
 Set render type: Wavefront OBJ absolute indices<br>
 View Nether<br>
 Selection location min to max: -38, 83, 16 to -31, 127, 30<br>
@@ -523,7 +523,7 @@ For the world that is currently loaded, this sets the render type and file forma
 Note that you could use this type of command sequence to export a bunch of adjacent areas, which you could then load into Blender or any other application as you wished. This can help you avoid hitting memory limits in Mineways, etc. As an example, here are the commands in <B>hunk_output.mwscript</B>, a script that comes with Mineways (along with <B>hunk_maker.py</B>, a Python program you can modify to generate sets of hunks as you wish; open and read the top of <B>hunk_maker.py</B> for how to edit and run it):
 </P>
 <P>
-<div id="code">
+<div class="code">
 // file hunk_output.mwscript
 Show informational: script
 Show warning: script
@@ -553,7 +553,7 @@ The one gotcha is that differently named (but usually identical in content) PNG 
 You can use script commands to upload models to <a href="https://sketchfab.com">Sketchfab</a>, where you can set up a free account. The one element you must set is the token.
 
 <P>
-<TABLE id="scriptingTable" border="1">
+<TABLE class="scriptingTable" border="1">
 <tr>
 <td WIDTH="50%">
 <B>Script command syntax</B>
@@ -601,7 +601,7 @@ Tags for your upload, e.g., "castle waterfall". The tags "minecraft" and "minewa
 
 <tr>
 <td>
-Sketchfab private</i><br>
+Sketchfab private<br>
 </td>
 <td>
 If present, the "Private (Pro only)" box is checked.
@@ -619,7 +619,7 @@ If "private" is set, as above, then you can also specify a password, up to 32 ch
 
 <tr>
 <td>
-Publish to Sketchfab</i><br>
+Publish to Sketchfab<br>
 </td>
 <td>
 As it says. Once the API token and any other options are set, the currently-selected volume is exported to Sketchfab.
@@ -636,7 +636,7 @@ These commands can set almost all the fields that Sketchfab permits. The one exc
 
 Here is an example of a script using the Sketchfab commands above.
 <P>
-<div id="code">
+<div class="code">
 Sketchfab token: <a href="https://sketchfab.com/settings/password">your 32-character API token here</a><br>
 Sketchfab title: Best Castle Ever<br>
 Sketchfab description: This is the finest castle ever made, with indoor plumbing, lighting, and wifi-enabled drawbridges.<br>
@@ -754,7 +754,7 @@ Clear out all stored 'Change blocks' commands. While exporting will clear out an
 Set unknown block ID: <i>322</i>
 </td>
 <td>
-Set this value before opening a modded world. Modded worlds have block types not understood by Mineways. By default, unknown blocks are converted to bedrock blocks. You can set a <a href="https://github.com/erich666/Mineways/blob/master/Win/blockInfo.cpp#L72">block family ID</a> that you want to use instead. Note that after the unknown block is turned into that block type, it is treated exactly like that block type, including gettings its faces removed if the face is fully covered by a neighboring block.
+Set this value before opening a modded world. Modded worlds have block types not understood by Mineways. By default, unknown blocks are converted to bedrock blocks. You can set a <a href="https://github.com/erich666/Mineways/blob/master/Win/blockInfo.cpp#L72">block family ID</a> that you want to use instead. Note that after the unknown block is turned into that block type, it is treated exactly like that block type, including getting its faces removed if the face is fully covered by a neighboring block.
 <P>
 By default the ID is set to 7, Bedrock. For Minecraft 1.12 and earlier this value must be 255 or lower. You might prefer setting it to, say, 103 - Melon. See "Translate" for a more powerful way to translate unknown blocks.
 </td>
@@ -814,61 +814,61 @@ Block names in the examples below are the standard English names seen in the gam
 Basically, if you're reading this and are extremely bitter that I don't clearly support some particular block you want and can't figure out how to set it, <a href="contact.html">write me</a> and plead your case. I could probably rework the nbt.cpp code to also use the namespaced ID names.
 
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from 8-9
 </div>
 <P>
 Block IDs 8 and 9 are the two types of water. These are cleared to "air" in the whole selection volume - the land's dried up.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from "wool":5 to "wool":13
 </div>
 <P>
 Change all lime green wool blocks to a deep green wool.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: to "TNT" at 2112,71,548
 </div>
 <P>
 The specific location, no matter what's in it (even air), is turned into TNT. For the next example below, no "from" means "everything <i>except</i> air". If you can't remember what the default is, just specify it, e.g., this command is the same as Change blocks: from 0-255 to "TNT" at 2112,71,548
 <P>
-<div id="code">
+<div class="code">
 Change blocks: to 24:1
 </div>
 <P>
 Everything solid (not air) in the whole volume is turned into <a href="https://minecraft.wiki/w/Data_values#Sandstone">chiseled sandstone</a>. The long form is Change blocks: from 1-255 to 24:1
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from "stained glass","glass pane","stained glass pane" to "glass"
 </div>
 <P>
 Any of the given forms of glass are turned into glass blocks in the entire exported volume (defined by "Selection location:"). Note that the "from" range can be a list of blocks by ID number or name. A range can also be given, e.g., 64,71,193-197 specifics all full doors. You can also give specific <a href="https://minecraft.wiki/w/Data_values#Data">data values</a>, e.g., "wood planks":1-5 means all variants of wood planks other than oak, which uses <a href="https://minecraft.wiki/w/Data_values#Wood_Planks">data value 1</a>.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: at -5,50,45 to 50,255,90
 </div>
 <P>
 The at/to volume specified is cleared out, turned to air. The long form is Change blocks: from 1-255 to 0 at -5,50,45 to 50,255,90
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from "wheat" to "cactus" at -5,0,-45 to 50,255,90
 </div>
 <P>
 This example finds any wheat blocks in the given volume and changes them to cactus blocks. The names are those shown in the "Block" column on <a href="https://minecraft.wiki/w/Data_values/Block_IDs">this page</a>. Or, find these names and IDs in <a href="https://github.com/erich666/Mineways/blob/master/Win/blockInfo.cpp#L65">this table</a>.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from 59 to 81 at -5,0,-45   // wheat to cactus
 </div>
 <P>
 This is the same as say from "wheat" to "cactus", instead using the decimal "Dec" number shown in <a href="https://minecraft.wiki/w/Data_values/Block_IDs">this table</a>. If you're not sure of the name, use the ID to be safe - you can always add a comment, as shown. Note how the "at" location specifies only a single block in this example, just to show a different example; if that block is wheat, it will be turned into a cactus.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from "wheat":0-6 to "wheat":7 at -5,0,-45 to 50,255,90
 </div>
 <P>
 Here the <a href="https://minecraft.wiki/w/Data_values#Data">data values</a> for wheat are specified. The data value is a number from 0 to 15 and specifies variants of blocks. Wheat's values are <a href="https://minecraft.wiki/w/Data_values#Crops">0-7</a>, specifying the growth stage, 7 being fully mature. This example says to make all the wheat fully mature, by taking data values 0-6 and changing them all to 7.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from "wheat":0-6,141-142,207 to "wheat":7 at -5,0,-45 to 50,255,90
 </div>
 <P>
@@ -876,7 +876,7 @@ Any <a href="https://minecraft.wiki/w/Data_values#Crops">growing wheat</a>, carr
 <P>
 <i>Usually</i> if you don't specify a "from" range, it means everything solid (not air). The one exception is if you set "to" and a volume, in which case air is also turned into the specified block type. The "to" value is "air" by default. If the location volume is not given, the whole export selection area is used.
 <P>
-<div id="code">
+<div class="code">
 Change blocks: from 198-255 at -319,50,-1077 to -302,50,-1059
 </div>
 <P>
@@ -891,7 +891,7 @@ There is no comment syntax for model export files - usually it's better to not m
 
 <h3 id="ce">Examples</h3>
 
-<div id="code">
+<div class="code">
 // My little test script<br>
 Set render type: Wavefront OBJ, absolute      // the exact text for the file type is needed here<br>
 // Set 3D Print Type: STL                     // you can have multiple comments<br>
@@ -912,7 +912,7 @@ You can <a href="https://www.makeuseof.com/tag/write-simple-batch-bat-file/">sto
 <P>
 Syntax:
 <P>
-<div id="code">
+<div class="code">
 mineways.exe [-headless] [-w X Y] [-m] [-s UserSaveDirectory|none] [-t terrainExtYourfile.png] [-l mineways_exec.log] [-suppress] [-zl #] [file1.mwscript|obj|wrl [file2.mwscript [...]]]
 </div>
 <P>
@@ -946,20 +946,20 @@ The stdin protocol works as follows: Mineways prints <b>READY</b> to stdout when
 When stdin reaches end-of-file, Mineways behaves differently depending on how it was launched. If it was launched from a console (e.g., <b>cmd.exe</b> or <b>PowerShell</b>), Mineways falls back to reading commands from the console's keyboard input. This means a pipe such as <code>echo World: [Block Test World] | mineways.exe -headless</code> runs the piped command, then returns control to your keyboard so you can continue issuing commands interactively. In this mode, Mineways exits only when you type the "Close" command or send EOF (Ctrl+Z then Enter on Windows). If Mineways was launched without a console (for example, as a child process with all standard handles redirected, as is typical when using <b>subprocess.Popen</b>), it exits as soon as stdin reaches end-of-file.
 <P>
 <b>Interactive use from a cmd.exe or PowerShell window:</b> Mineways is a Windows GUI application, and <b>cmd.exe</b> <I>does not wait for GUI programs to exit</i> - it returns to its prompt immediately after launching them. So if you type:
-<div id="code">
+<div class="code">
 mineways.exe -headless
 </div>
 and then try to type commands, your keystrokes are intercepted by cmd.exe (which then reports "not recognized as an internal or external command") instead of reaching Mineways.
 <P>
 To work around this, use Windows' <b>start /wait</b> command, which forces the shell to block until Mineways exits:
-<div id="code">
+<div class="code">
 start /wait mineways.exe -headless
 </div>
 <P>
 With this, keystrokes reach Mineways, you can type commands interactively, and <b>start /wait</b> returns to the cmd.exe prompt only after you issue a "Close" command or press Ctrl+Z+Enter. The same <b>start /wait</b> command works in PowerShell as well. Piping commands to Mineways (e.g, <code>echo Simplify mesh: no | mineways.exe -headless</code>) works without <b>start /wait</b> because cmd.exe waits for the piped command source (echo) to complete, during which time Mineways also finishes processing the piped input.
 <P>
 <b>Recovering from a stuck interactive session:</b> If you typed <code>mineways.exe -headless</code> (without <b>start /wait</b>) and some of your keystrokes went to cmd.exe instead of Mineways, the Mineways process is likely still running in the background with its own <b>CONIN$</b> read pending (don't ask...). You can tell this is happening when you see Mineways's error format <code>ERROR: unrecognized command: ...</code> (rather than cmd.exe's <code>'...' is not recognized as an internal or external command</code>) for text you type. To recover, simply type <b>Close</b> at the prompt and press Enter - the running Mineways will receive it, print <b>CLOSING</b>, and exit. If multiple sessions have piled up or <b>Close</b> doesn't seem to work, force-terminate them from a new cmd window with:
-<div id="code">
+<div class="code">
 taskkill /f /im mineways.exe
 </div>
 <P>
@@ -975,83 +975,83 @@ Congratulations! You found an experimental feature, equivalent to <a href="refer
 <P>
 Here are a few examples:
 <P>
-<div id="code">
+<div class="code">
 mineways.exe -w 800 900
 </div>
 <P>
 Start up Mineways in an 800 x 900 size window. Note that a larger window does mean a slower world load time, since more chunks are visible on load.
 <P>
-<div id="code">
+<div class="code">
 mineways.exe MyCastle.obj
 </div>
 <P>
 Import the settings for the previously-exported model MyCastle.obj, its rendering mode, selection volume, and all other export settings. Essentially runs the <a href="mineways.html#importsettings">Import Settings function</a> in the File menu.
 <P>
-<div id="code">
+<div class="code">
 mineways.exe scripting/startup.mwscript
 </div>
 <P>
 Run the script <B>startup.mwscript</B> in the scripting directory at startup. Useful for setting default export options or other things you prefer.
 <P>
-<div id="code">
+<div class="code">
 mineways.exe "C:\Mineways\My House.obj" C:\Mineways\modify.mwscript
 </div>
 <P>
 If you exported a model just how you like it, you can import it and modify its settings with whatever commands are in your <B>modify.mwscript</B>. When using multiple scripts, it's wise to give the full path to each file, as Mineways will modify the default directory used to load files. Note that double quotes are needed when the file or path contains a space character, such as shown in this example for "My House.obj".
 <P>
-<div id="code">
+<div class="code">
 mineways.exe -m "C:\Mineways\Load Eiffel.mwscript" C:\Mineways\export.mwscript C:\Mineways\close.mwscript
 </div>
 <P>
 Start minimized and run the specified scripts at startup. The "Load Eiffel" script might load a world and select the Eiffel model in that world. The export script exports it, and the close script closes Mineways. This allows you to essentially run Mineways from the command line with no interactions needed. Running minimized also speeds up processing, since only the map chunks in the exported model are loaded.
-<div id="code">
+<div class="code">
 mineways.exe -s C:\MyWorlds
 </div>
 <P>
 Load the world folders contained in C:\MyWorlds so that they appear in the "File | Open World" menu list. If you want to not load any list of worlds, use:
-<div id="code">
+<div class="code">
 mineways.exe -s none
 </div>
 <P>
 Do not load any list of worlds on startup.
 This can be useful if Mineways does not start properly, to rule out world files causing the problem, or if you're running a script on startup and do not need the world list loaded.
 <P>
-<div id="code">
+<div class="code">
 mineways.exe -headless scripts\export_castle.mwscript
 </div>
 <P>
 Run the script entirely headless - no window appears. The script (which you need to create beforehand) executes and the process exits automatically when done. No "Close" command is needed in the script. This is ideal for batch processing or calling Mineways from build scripts.
 <P>
-<div id="code">
+<div class="code">
 mineways.exe -headless -l export.log scripts\export_castle.mwscript
 </div>
 <P>
 Same as above, but also writes an execution log to export.log for troubleshooting.
 <P>
-<div id="code">
+<div class="code">
 echo Close | mineways.exe -headless
 </div>
 <P>
 A minimal test of the interactive stdin mode. Mineways starts headless, prints "READY" to stdout, reads "Close" from stdin, responds with "CLOSING", and exits.
 <P>
-<div id="code">
+<div class="code">
 echo World: [Block Test World] | mineways.exe -headless
 </div>
 <P>
 Pipe an initial command (here, loading the built-in Block Test World) to Mineways. You can then continue typing commands interactively from the keyboard. Mineways runs the piped command, prints "OK", and then reads from the console so you can issue more commands. Type <b>Close</b> (followed by Enter) to exit, or send EOF with Ctrl+Z then Enter. This pattern is useful for scripted setup followed by manual exploration. Note: if you don't include "-headless", no piping will take place.
 <P>
-<div id="code">
+<div class="code">
 start /wait mineways.exe -headless
 </div>
 <P>
 Start a purely interactive session from cmd.exe or PowerShell. The <b>start /wait</b> prefix is required so that the shell waits for Mineways to exit instead of returning to its prompt immediately (see the explanation above about cmd.exe and GUI apps). After "READY" appears, type script commands one per line and press Enter. Type <b>Close</b> (or press Ctrl+Z then Enter) to exit.
 <P>
-<div id="code">
+<div class="code">
 python scripting\stdin_mode.py
 </div>
 <P>
 Interactive stdin mode is designed for integration with other programs. A parent process can launch Mineways with piped stdin/stdout and send commands on demand. This Python script runs Mineways.exe (assumed to be in the current directory) and performs a few export commands. Here is the script, just in case:
-<div id="code">
+<div class="code">
 <pre>import subprocess
 proc = subprocess.Popen(
     ["mineways.exe", "-headless"],
@@ -1102,7 +1102,7 @@ On the Mac, follow <a href="https://osxdaily.com/2013/08/08/change-default-appli
 
 What follows are the default rendering options when Export for Rendering is performed. This list was created by exporting a sample rendering from a world, editing the OBJ file, grabbing the header and removing the "#" character at the beginning of each line, and commenting out the lines that are purely comments by using "//". This is provided here as a guide to all the export options available.
 <P>
-<div id="code">
+<div class="code">
 // Wavefront OBJ file made by Mineways version 10.13, http://mineways.com<br>
 World: 1_19 test world<br>
 Terrain file name: terrainExt.png<br>
@@ -1158,7 +1158,7 @@ Melt snow blocks: no<br>
 
 Here's a simple Perl script to generate a Mineways script. It shows the power of scripting to make models. Another example is the <B>heightfield.py</B> file that comes with Mineways, which reads an image and creates a heightfield. See <a href="https://youtu.be/nqLYO4qofcM">this video</a> for the process.
 <P>
-<div id="code">
+<div class="code">
 $Cobras = 8;<br>
 <br>
 # Block for each cobra.<br>

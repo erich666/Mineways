@@ -176,7 +176,7 @@ Opening Worlds and Schematics
 </H2>
 There are many ways to open a Minecraft world or old-style schematic file in Mineways. If one doesn't work for you, try the next.
 <P>
-<b>File | Open World:</b> In the "File" menu header there is "Open World". Click (or hover) and move to the right to select your world. These are the worlds in your "%appdata%\.minecraft\saves" directory. You can see in <a href="https://youtu.be/lpFpj84eFgw"></a>this video</a> the process of downloading a Minecraft map and putting it in the right place. The worlds are listed by their (not necessarily unique) given names on the left, their folder on the right, and arranged alphabetically by these folders. If you want to specify a different directory for where your world saves are located, use the "-s" option on the <a href="https://www.computerhope.com/issues/chusedos.htm">command line</a> on startup; see the <a href="scripting.html#clo">command line options</a>.
+<b>File | Open World:</b> In the "File" menu header there is "Open World". Click (or hover) and move to the right to select your world. These are the worlds in your "%appdata%\.minecraft\saves" directory. You can see in <a href="https://youtu.be/lpFpj84eFgw">this video</a> the process of downloading a Minecraft map and putting it in the right place. The worlds are listed by their (not necessarily unique) given names on the left, their folder on the right, and arranged alphabetically by these folders. If you want to specify a different directory for where your world saves are located, use the "-s" option on the <a href="https://www.computerhope.com/issues/chusedos.htm">command line</a> on startup; see the <a href="scripting.html#clo">command line options</a>.
 <P>
 <a id="blocktestworld">
 If you want to export some particular block,</a> use File | Open and select the "[Block Test World]" - this is an internally-generated "world" of blocks, with each block type listed from west to east in block ID order (for 1.12 and earlier; for 1.13 on I've assigned values greater than 255 in a somewhat sensible fashion), and with variants shown from north to south by their <a href="https://minecraft.wiki/w/Data_values#Data">data values</a>. To select a single block, find it, right-click it, then hit "[" to move the bottom level up by one, thus selecting only the block itself and not the surrounding grass.
@@ -278,7 +278,7 @@ The next option is "Export Schematic",</a> which allows you to then import your 
 <P>
 Schematic files are commonly used to share constructions among builders. You can upload and share these files on sites such as <a href="https://planetminecraft.com">Planet Minecraft</a>. Signs will not have text, chests will lose their contents, objects such as <a href="https://minecraft.wiki/w/Paintings">paintings</a> are not exported, and <a href="https://minecraft.wiki/w/Head">heads</a> are turned into pumpkins. Currently no export options beyond the dimensions and the rotation angle affect schematic export in Mineways, and the rotation angle only partially works, mostly for full blocks that do not have any orientation. In other words, the orientation angle will rotate the model as a whole, but each individual block will not be rotated: stair steps and signs will still go the old direction, rails get "interesting," and so on. I'd avoid it... You can export newer <a href="https://github.com/SpongePowered/Schematic-Specification/blob/master/versions/schematic-3.md">Sponge Schematic v3</a> .schem files and old-style .schematic files. If you use the old .schematic format (don't!), blocks for world format 1.13 and newer will export as grass blocks and a warning will be issued, since the standard schematic format does not support these.
 <P>
-<a id="exportmap">
+<a id="exportmap"></a>
 "Export Map" is simple: whatever area you have selected is exported to a PNG-format image file, named as you wish. The zoom level affects the result, though will differ slightly from what you see on the screen for boring reasons. While you can manually export any portion of the map manually, the real power is from using <a href="scripting.html#sic">scripting</a>. You can make a simple text file to specify more than one map. Each map can be set to display a different part of your world, or even a different layer, by adjusting the maximum Y height. See (and run) the sample file "scripting/make_map_tiles.mwscript" for an example that creates four adjacent 1000x1000 maps centered around location 0,0. 
 <P>
 If you want to edit these maps, consider using <a href="https://imagemagick.org">ImageMagick</a>, which lets you perform <a href="https://imagemagick.org/script/command-line-processing.php">all sorts of annotations</a> and much more. See the file mineways_annotate_map.bat, which shows how to create a PNG map file, then run annotate_map.py to create a .bat file that then calls ImageMagick to annotate the map with coordinates and map file areas.
@@ -288,7 +288,7 @@ See the file "scripting/make_slice_maps.mwscript" for making a series of layers 
 <H3 id="memory">Out of memory?</H3> Under "Help", the "give more export memory" frees memory as possible while exporting. This option can allow you to export a large model you normally couldn't, at the cost of slower map update and export. What it does is unloads all stored world chunks (the 16x16x256 high pieces of your world) when exporting, reloading these after export. Also, the chunks loaded get reduced in size, which can help showing large maps on extremely limited machines (such as Windows 32). If that fails, you can <a href="scripting.html#uie">use scripting to export your world</a> as separate "hunks."
 
 <P>
-There is also "Map memory", where you can allocate up to 16 GB (with the 64-bit version of Mineways) for map caching. If you see dark gray areas in the map display, I suggest increasing this setting, and lowering it if you find your system overall slowing down or other problems appear. See <a href="#reference.html#hm">this documentation</a> for more information.
+There is also "Map memory", where you can allocate up to 16 GB (with the 64-bit version of Mineways) for map caching. If you see dark gray areas in the map display, I suggest increasing this setting, and lowering it if you find your system overall slowing down or other problems appear. See <a href="reference.html#hm">this documentation</a> for more information.
 
 <P>
 <h3 id="g3d">Displaying with G3D</h3>
@@ -361,18 +361,18 @@ If you find you always want certain options set, you can easily do so using mine
 <img src="images/export_dialog.jpg" usemap="#image-map" alt="export dialog">
 <!-- Image Map Generated by https://www.image-map.net/ -->
 <map name="image-map">
-    <area target="" alt="coordinates" title="World coordinates selection" href="#opt_coord" coords="0,0,433,121" shape="rect">
-    <area target="" alt="zip and files" title="zip and files" href="#opt_zip" coords="0,122,433,143" shape="rect">
-    <area target="" alt="materials" title="Material Export" href="#terrain_png" coords="0,144,281,249" shape="rect">
-    <area target="" alt="textures" title="Texture Output" href="#texture_output" coords="0,250,281,269" shape="rect">
-    <area target="" alt="grouping" title="Export Group Options" href="#obj_export_options" coords="282,144,433,257" shape="rect">
-    <area target="" alt="custom material" title="Custom material" href="#full_material" coords="282,258,433,307" shape="rect">
-    <area target="" alt="lighting" title="USD Lighting" href="#opt_lighting" coords="0,270,281,307" shape="rect">
-    <area target="" alt="global options" title="Global Model Options" href="#opt_globals" coords="0,308,433,415" shape="rect">
-    <area target="" alt="up and size" title="up and size" href="#print" coords="434,0,905,151" shape="rect">
-    <area target="" alt="3D print and fill" title="3D print and fill" href="#opt_fill" coords="434,152,906,315" shape="rect">
-    <area target="" alt="debug" title="debug" href="#opt_debug" coords="434,316,711,415" shape="rect">
-<!--     <area target="" alt="help and exit" title="help and exit" href="#opt_ok" coords="712,316,906,415" shape="rect"> -->
+    <area alt="coordinates" title="World coordinates selection" href="#opt_coord" coords="0,0,433,121" shape="rect">
+    <area alt="zip and files" title="zip and files" href="#opt_zip" coords="0,122,433,143" shape="rect">
+    <area alt="materials" title="Material Export" href="#terrain_png" coords="0,144,281,249" shape="rect">
+    <area alt="textures" title="Texture Output" href="#texture_output" coords="0,250,281,269" shape="rect">
+    <area alt="grouping" title="Export Group Options" href="#obj_export_options" coords="282,144,433,257" shape="rect">
+    <area alt="custom material" title="Custom material" href="#full_material" coords="282,258,433,307" shape="rect">
+    <area alt="lighting" title="USD Lighting" href="#opt_lighting" coords="0,270,281,307" shape="rect">
+    <area alt="global options" title="Global Model Options" href="#opt_globals" coords="0,308,433,415" shape="rect">
+    <area alt="up and size" title="up and size" href="#print" coords="434,0,905,151" shape="rect">
+    <area alt="3D print and fill" title="3D print and fill" href="#opt_fill" coords="434,152,906,315" shape="rect">
+    <area alt="debug" title="debug" href="#opt_debug" coords="434,316,711,415" shape="rect">
+<!--     <area alt="help and exit" title="help and exit" href="#opt_ok" coords="712,316,906,415" shape="rect"> -->
 </map>
 
 <p>
@@ -385,7 +385,7 @@ If you find you always want certain options set, you can easily do so using mine
 <b>Create files themselves:</b> the exported files themselves are also made available for previewing. By default, this option is off for VRML 3D printing, on for everything else. This is done because too often the .wrl file was uploaded to Shapeways (now defunct).
 
 
-<a id="terrain_png"><H4>Material Export</H4></a>
+<H4 id="terrain_png">Material Export</H4>
 
 Remember that for any format you can turn off a block from being output (and being visible) by setting its alpha to zero in your own <a href="#cullschemes">culling scheme</a>.
 <P>
@@ -405,7 +405,7 @@ Content is shown on the left exported with "all textures to three large images" 
 </div>
 
 
-<a id="texture_output"><H4>Texture Output</H4></a>
+<H4 id="texture_output">Texture Output</H4>
 
 These options were originally for the "three larger, mosaic images" export option, but can also be used with the default "Export individual textures" option. For this second option, unchecking all three checkboxes means no texture images themselves get exported. The output model file(s) will still reference the textures. Used properly, turning off texture output can save you time each time you export a model. For example, say you export a model, then realize you want to export it again, but with a smaller volume. In that case, the model will use the same or fewer textures, so you could turn off texture output. Another use is when you want a model to use a directory of customized textures and do not want to overwrite it.
 <P>
@@ -414,12 +414,12 @@ If you "Export all textures to three large images", by default there are three t
 The "texture output" export option can also save you much time if you are exporting the same model a few times (e.g., you're editing its bounds), especially while using a large custom terrainExt file (see the next paragraph for what that is). You can export your model once with textures on, then modify your export and, by exporting to the same file name, you don't need to export the textures again.
 <P>
 
-<a id="custom_terrain"><H4>Custom Terrain</H4></a>
+<H4 id="custom_terrain">Custom Terrain</H4>
 The one file you may want to change is the terrainExt.png file that comes with Mineways. To select a different terrainExt.png file, use the "Choose Terrain File" under the File menu. You can also simply drag and drop a terrainExt*.PNG file on to Mineways. In either case, at the very top of the Mineways program you'll see what terrain file is active, right after the name of the world you've opened. Mineways supports a number of premade terrainExt.png files for you to try.
 Visit the <a href="textures.html">Textures page</a> for previews and download links for terrain files not included in the Mineways distribution.
 
 <P>
-<a id="default_terrain">If you have a terrain PNG file you would always like to use by default, copy it into the directory where mineways.exe is located and call it terrainExt.png, replacing the one that is there. For example, if you always want to use terrainExt_Smoolistic.png, delete (or, better, rename) terrainExt.png, then copy terrainExt_Smoolistic.png to terrainExt.png. If you know how to use <a href="https://www.computerhope.com/issues/chusedos.htm">the command line</a>, a better way is to use a <a href="scripting.html#clo">command line option</a> to specify the terrain file to use on startup, e.g., "mineways.exe -t terrainExt_Smoolistic.png". Better still, you could make a <a href="https://www.windowscentral.com/how-create-and-run-batch-file-windows-10">batch file</a> called, say, "my_mineways.bat" that contains the single line "mineways.exe -t terrainExt_Smoolistic.png" and double-click that to start up using your preferred terrain file.
+<a id="default_terrain"></a>If you have a terrain PNG file you would always like to use by default, copy it into the directory where mineways.exe is located and call it terrainExt.png, replacing the one that is there. For example, if you always want to use terrainExt_Smoolistic.png, delete (or, better, rename) terrainExt.png, then copy terrainExt_Smoolistic.png to terrainExt.png. If you know how to use <a href="https://www.computerhope.com/issues/chusedos.htm">the command line</a>, a better way is to use a <a href="scripting.html#clo">command line option</a> to specify the terrain file to use on startup, e.g., "mineways.exe -t terrainExt_Smoolistic.png". Better still, you could make a <a href="https://www.windowscentral.com/how-create-and-run-batch-file-windows-10">batch file</a> called, say, "my_mineways.bat" that contains the single line "mineways.exe -t terrainExt_Smoolistic.png" and double-click that to start up using your preferred terrain file.
 <P>
 Mineways in fact comes with "mineways.bat", which resizes the startup window and calls the scripting/startup.mwscript script (which does nothing, but can be edited to perform various startup commands). Yet another way is to use File->Import Settings and read in <a href="scripting.html#modelExportTable">a Mineways script</a> to change the terrain file. This is handy for exporting the same model multiple times, each time with a different terrain file applied.
 
@@ -431,9 +431,9 @@ To make terrainExt.png files yourself, see <a href="textures.html#own_terrain">C
 <B>3D Printing:</B> The effective 3D print resolution of textures appears to be around maybe 10x10 for the default output block size of 2 mm/block. Fine details are unlikely to be visible, though sometimes I'm surprised to see them.
 </P>
 
-<div id="textureImgsSet">
+<div class="textureImgsSet">
   Click on an image for higher resolution versions.
-  <div id="textureImgs">
+  <div class="textureImgs">
     <div class="textureImg">
       <a href="https://www.flickr.com/photos/68387974@N02/6803344170/in/pool-1862849@N21/">
         <img src="images/small_grill.jpg" alt="small grillwork"></a>
@@ -459,7 +459,7 @@ Blurry Textures
 If your rendering software doesn't show the distinctive blocky style of Minecraft, you can fix this in two ways. The first is to set texture sampling in your renderer to be "closest" or "nearest neighbor." This is the easiest solution, though can make mipmapping unavailable. See the instructions for the <a href="#rendering">various renderers</a> for more information. The other option is to use higher-resolution textures, which will simulate turning bilinear interpolation off.
 <p>
 On the left, the basic 256 x 544 terrainExt.png file is used; on the right, the input terrainExt.png image is resized (without filtering) to 1024 texels wide. You can download high-resolution versions of terrainExt.png: <a href="https://erich.realtimerendering.com/minecraft/public/mineways/downloads/terrainExt1024.png">1024 wide</a> and <a href="https://erich.realtimerendering.com/minecraft/public/mineways/downloads/terrainExt8192.png">8192 wide</a>. In Mineways do "File | Choose Terrain File" and select either; the higher-resolution version gives sharper results, at the cost of memory.</p>
-<div id="terrainExtImgs">
+<div class="terrainExtImgs">
   <img src="images/spawn_lores.jpg" alt="low resolution">
   <img src="images/spawn_hires.jpg" alt="high resolution">
 </div>
@@ -473,8 +473,8 @@ The Minecraft block textures are normally put in one large texture and each is g
 </P>
 
 
-<a id="obj_export_options">
-<H4>Wavefront OBJ Export Group Options</H4></a>
+
+<H4 id="obj_export_options">Wavefront OBJ Export Group Options</H4>
 
 If you find you want your model data to be arranged a bit differently for your rendering system, there are a bunch of options. These vary how Minecraft blocks are grouped and how materials are shared among different block types. Every rendering system imports OBJ files differently, so try different combinations and see what you prefer. Most of these options do not affect display. These options are mostly for determining how much control you have over modifying materials and moving blocks around.
 <P>
@@ -722,7 +722,7 @@ When exporting <B>individual textures</B> these settings have slightly different
 <P>
 <b><a id="make_groups_objects">Make groups objects:</a></b> By default, this option is on. It's useful when importing into Blender, for example, as each different type of object is easier to edit. If you prefer having a single object, which avoids possible problems with objects getting moved around separately, uncheck this box.
 
-<a id="full_material"><H4>Custom material</H4></a>
+<H4 id="full_material">Custom material</H4>
 
 Checking this box causes a more elaborate illumination model to be output for OBJ (see <a href="#usd_export_options">the USD documentation</a> for its effect with that format). By default it is checked, so that a more elaborate material model is used. Specifically, the parameters Ns, Ka, map_Ka, illum, and Tf are set. Also, a special mode is exported for use by G3D: "interpolateMode NEAREST_MAGNIFICATION_TRILINEAR_MIPMAP_MINIFICATION". This hints to G3D to make the textures look blocky, giving the classic Minecraft look. This line should not hurt OBJ readers, which should simply ignore it (or possibly flag a warning).
 <P>
@@ -741,8 +741,8 @@ If you want to use the custom material description for OBJ export but do not wan
 Special note: in terrain files, the one ending in "_r.png" is a roughness texture. When exported for OBJ, this texture is inverted and the exported files are named "_s.png", for "specular". This is all a bit confusing, I know, but my advice is to export using terrainExt_JGRTX64.png, for example, and see what gets created for you, with "Custom material" set or not. If you want the "r" version, you can either manually invert the _s.png images (ugh), or just do a separate USDA export, which will produce the _r.png versions.
 
 
-<a id="usd_export_options">
-<H4>Pixar USD File Export Options</H4></a>
+
+<H4 id="usd_export_options">Pixar USD File Export Options</H4>
 
 <a href="https://openusd.org/release/index.html">Pixar's USD format</a> is getting uptake in many popular digital content creation (DCC) applications, including Cinema 4D, Houdini, Unreal Editor, and Blender. It is more full-featured than the ancient Wavefront OBJ format, including direct support for physically based materials, emitters, and more. If your package of choice supports it, consider using it! And if you don't like Mineways' exported USD, or even if you do, you should also give <a href="https://bramstout.nl/en/miex/">MiEx</a> a look, as it can support mod export and more!
 
@@ -770,12 +770,12 @@ As of January 2026 lighting in the USD specification is still not well defined, 
 <B>Surface emit scale:</B> In my perfect world this would be "nits", but it is currently not defined. 20 looks fairly good in Blender, though higher will shed more light for night scenes. In Blender this displays as a Material Emission Multiplier. 
 
 
-<a id="opt_globals">
-<H3>Global Model Options</H3></a>
+
+<H3 id="opt_globals">Global Model Options</H3>
 A few options change how blocks' coordinates and textures are output. If you want to change the overall scale of the model, use the <a href="#opt_size">"Make each block" option</a> in the upper right of the dialog.
 
-<a id="simplify">
-<H4>Simplify mesh</H4></a>
+
+<H4 id="simplify">Simplify mesh</H4>
 
 This option merges neighboring squares to create larger rectangles. This can significantly reduce the model's size. However, it has the drawback of turning off randomized texture rotation. Normally grass and other blocks are rotated randomly by Mineways (and Minecraft) to break up the patterned look of a single texture being repeated over a large area. Simplify mesh is only available when exporting individual textures (but not individual blocks) for OBJ and USD export, and only for rendering. It is not available for 3D printing, as doing so can cause T-junctions, which can in turn cause 3D printers to fail. It is also currently not available for untextured model export, since there are better simplification systems available (some of which do work better for 3D prints), such as <a href="https://meshmixer.com/">Meshmixer</a>, <a href="https://www.meshlab.net/">MeshLab</a>, and <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html">inside Blender</a>. Finally (are you tired of the caveats yet?), textures must be exported individually, not as a mosaic, as various textures need to be tiled (i.e., repeated). If you do want output to a single mosaic texture, I've been told <a href="https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017">Mesh Baker</a> for Unity does the trick, by cleverly repeating some textures a number of times and using these to allow repetition.
 
@@ -784,15 +784,15 @@ Here is a side by side comparison of a mesh's look normally and simplified, with
 <P>
 <img src="images/simplification.jpg">
 
-<a id="composite">
-<H4>Create composite overlay faces</H4></a>
+
+<H4 id="composite">Create composite overlay faces</H4>
 
 For 3D printing there cannot be "floating" cutout textures such as vines, ladders, rails, torches, and so on. These block types are overlaid atop the underlying block and a new "composite" texture is saved and used. This process must be done for 3D printing. For rendering with mosaics it is an option. The advantage of leaving this option off is that the result more closely matches Minecraft itself, and that each object has its own material. It also means that all render files exported could use single set of PNG textures, since no composite textures are created. The main drawback of having this option off is that you may encounter z-fighting problems, stray shadows, or other artifacts in your renderings.
 <P>
 This option was on by default for rendering up to version 5.00 of Mineways (in truth, it could not be turned off); as of 5.01 this option is off by default.
 <P>
-<div id="textureImgsSet">
-  <div id="textureImgs">
+<div class="textureImgsSet">
+  <div class="textureImgs">
     <div class="textureImg">
       <img src="images/composite_off.jpg" alt="composite off">
       <span class="caption">Create composite option off (the default). The ladders, rails, and lily pad float a bit above the surface.</span>
@@ -805,40 +805,40 @@ This option was on by default for rendering up to version 5.00 of Mineways (in t
 </div>
 
 
-<a id="center_model">
-<H4>Center model around the origin</H4></a>
+
+<H4 id="center_model">Center model around the origin</H4>
 
 When checked, the center of the bottom of the model is put at the origin, location (0,0,0). This helps for import into some renderers, and can improve the floating-point resolution of the data. If you want to instead have the same coordinate values as in your world, uncheck this box (you might also want to set <a href="#opt_size">the "Make each block" size</a> to whatever you like). Unchecking this option is useful if you do multiple exports from the same world for rendering and want them to use the same coordinate space. Multiple exports are a way to get around the export size limits for the 32-bit version of Mineways, which is what runs on the Mac.
 
-<a id="biome_center">
-<H4>Use biome in center of export area</H4></a>
+
+<H4 id="biome_center">Use biome in center of export area</H4>
 
 Instead of the default colors (seen on the <a href="https://minecraft.wiki/w/Biome">Plains biome</a>), use the grass, tree, and water colors computed by the biome in the export. Currently the biome at the center of the export is used for the whole export. It would be nice to export multiple biomes someday, but this is a complex export, as it can require many different color variants of grass and tree blocks. Show biomes (F8) to display the biomes in the map itself.
 
-<a id="border_faces">
-<H4>Create block faces at the borders</H4></a>
+
+<H4 id="border_faces">Create block faces at the borders</H4>
 
 This option is only available for rendering, to reduce polygon count. When on, the edges of the export the model are sealed off with whatever blocks were at the borders. For 3D printing this is necessary, as the model must be a solid object. For rendering these side and bottom polygons often are not needed, as the camera is usually positioned to never view these areas of the model. Turning this option off for rendering also allows better "tiling", where you export a world piece by piece and read all the pieces in (see <a href="#center_model">center model</a>, above), as it pays more attention to neighboring blocks just outside the borders. Note: the various 3D print "fill air bubbles" methods will turn off this method (it's a bug).
 <P>
 In the scene below, the camera is dollied out to see the borders. The model with borders off, on the right, has about 15% less polygons in it.
 </P>
-<div id="terrainExtImgs">
+<div class="terrainExtImgs">
   <img src="images/borders_on.jpg">
   <img src="images/borders_off.jpg">
 </div>
 
-<a id="leaves_solid">
-<H4>Tree leaves solid</H4></a>
 
-This option is only available for rendering, to reduce polygon count. Tree leaves are "cutout" textures, which means that by default each leaf block is exported, along with the trunks. In forested scenes this can make for a lot of extra polygons. By checking this box, leaves are made solid with a black background, which then allows many less polygons to be generated. For example, in the scene below, rendered with <a href="#g3d">G3D</a>, the transparent leaf model has 986k triangles, the solid leaf model just 369k triangles.
+<H4 id="leaves_solid">Tree leaves solid</H4>
+
+<P>This option is only available for rendering, to reduce polygon count. Tree leaves are "cutout" textures, which means that by default each leaf block is exported, along with the trunks. In forested scenes this can make for a lot of extra polygons. By checking this box, leaves are made solid with a black background, which then allows many less polygons to be generated. For example, in the scene below, rendered with <a href="#g3d">G3D</a>, the transparent leaf model has 986k triangles, the solid leaf model just 369k triangles.
 </P>
-<div id="terrainExtImgs">
+<div class="terrainExtImgs">
   <img src="images/trees_transparent.jpg">
   <img src="images/trees_solid.jpg">
 </div>
 
-<a id="rotate_model">
-<H4>Rotate model clockwise</H4></a>
+
+<H4 id="rotate_model">Rotate model clockwise</H4>
 
 Can be useful for choosing a default view angle for other programs reading in the model produced. For example, the view of the model was rendered by Shapeways (now defunct) from the south-south-east. So if your model faces west, you might rotate it 270 degrees to have it face south and so display better on your models page.
 
@@ -856,8 +856,8 @@ As background, view the <a href="https://www.youtube.com/watch?v=hHxp9Ail6MY&fea
 There are other potential pitfalls with 3D printing, such as <a href="https://web.archive.org/web/20161120204946/https://www.shapeways.com/tutorials/3dprintingminimumwallthicknesstutorial">thin wall problems</a> (more <a href="https://web.archive.org/web/20170109222825/https://www.shapeways.com/tutorials/thin_walls_tutorial">here</a>), and <a href="https://web.archive.org/web/20200925225305/https://support.shapeways.com/hc/en-us/articles/360023734754-Polygon-reduction-with-MeshLab">too many polygons</a> (rare for a Minecraft model), to name just two. They're now bankrupt, but Shapeways' <a href="https://web.archive.org/web/20230605063503/https://support.shapeways.com/hc/en-us/categories/360001855814-Tutorials">tutorial pages</a> and <a href="https://web.archive.org/web/20221006100210/https://support.shapeways.com/hc/en-us/sections/360003550794-Materials">materials pages</a> give you a lot to chew on, <a href="https://www.sculpteo.com/en/help/">Sculpteo</a> also has a help section. The Mineways program tries to guide you past the major pitfalls, but it's always possible to generate something that's essentially unprintable: too weak, holes too small to clear out the dust, or some other problem. Browsing the tutorials there should help you understand what is possible. <a href="https://www.reddit.com/r/3Dprinting/comments/13u0boy/printing_my_mc_world_with_mineways/">This post</a> might help you with 3D printer settings. Options follow.
 <P>
 
-<a id="z_up">
-<H4>Make Z the up direction instead of Y</H4></a>
+
+<H4 id="z_up">Make Z the up direction instead of Y</H4>
 Z up is the norm for 3D printing. Some graphics applications consider the Y direction to be "up", some Z. If your model imports sideways into your application, check (or uncheck) this box.
 
 <H4 id="opt_size">
@@ -889,7 +889,7 @@ The "Custom Printer" material is used for STL export. By default, it is set to s
 Filling and Hollowing Options
 </H4>
 
-By default, the model is heavily processed to clear up a number of potential 3D printing problems:
+<P>By default, the model is heavily processed to clear up a number of potential 3D printing problems:
 </p>
 <P>
 <b>Fill air bubbles:</b> any hollow volume is filled with solid material (specifically, glass, which can sometimes be seen when doing base hollowing, below). This option can also potentially reduce the polygon count when exporting for rendering - YMMV. There are two sub-options: 
@@ -1077,7 +1077,7 @@ Rendering Tips
 
 <HR>
 <H4 id="blender">Blender</H4><p>
-<a href="https://www.blender.org"><img id="productLogo" src="images/blender_icon.jpg" alt="Blender icon"></a>
+<a href="https://www.blender.org"><img class="productLogo" src="images/blender_icon.jpg" alt="Blender icon"></a>
 <P>
 These instructions assume Blender version 3.5 or newer. I've made <a href="https://youtu.be/uVogzXQ6UKs">a 13-minute video of different ways to import into Blender 3.5</a> and perform rendering, which covers most of the first nine steps below.
 <P>
@@ -1216,7 +1216,7 @@ I'll again note that you should probably be using <a href="https://theduckcow.co
 
 <HR>
 <H4 id="c4d">Cinema 4D</H4><p>
-<a href="https://www.maxon.net/en/cinema-4d"><img id="productLogo" src="images/cinema4d_icon.jpg" alt="Cinema 4D icon"></a>
+<a href="https://www.maxon.net/en/cinema-4d"><img class="productLogo" src="images/cinema4d_icon.jpg" alt="Cinema 4D icon"></a>
 <P>
 These instructions explain how to import a model and set the textures are mostly for Cinema 4D R25 or newer; the instructions are similar for older versions, though USD support is unlikely. Really, I should redo this section, but I hope you'll be able to figure things out. Most steps are mostly from <a href="https://www.youtube.com/watch?v=xx4WNvV6k4E&list=PL3AE7AB94E9114715&index=7&feature=plpp_video">this excellent (though now-dated) video</a> from <a href="https://www.minecraftforum.net/forums/show-your-creation/videos/1637913-making-amazing-minecraft-scenes-in-cinema-4d">this forum post</a>, which includes a number of other useful Cinema 4D animation tutorials and resource links. Here's <a href="https://www.minecraftforum.net/forums/show-your-creation/videos/1624794-minecraft-3d-essentials-cinema-4d">one more useful post</a>.
 <P>
@@ -1237,7 +1237,7 @@ That said, you may instead want to use <a href="https://www.jmc2obj.net/">jmc2ob
 Here is what the OBJ defaults are, just in case:
 </P>
 <P>
-<img src="images/c4d_export.jpg" alt="Cinema 4D object load"></a>
+<img src="images/c4d_export.jpg" alt="Cinema 4D object load">
 </P>
 <P>
 To move around the scene, hold down Alt and use the three mouse buttons and scroll wheel. For USD you may wish to rotate and turn down the brightness of the DomeLight. First, choose it in the upper-right Objects dialog's list (opening the world's list first). Pick "Coordinates" and then change "R.P" to -90. Then, pick "Tag" below and then under "Color" set "Brightness" to 50% or as desired.
@@ -1251,7 +1251,7 @@ To move around the scene, hold down Alt and use the three mouse buttons and scro
 <b>Step 7:</b> If you want to make textures look blocky, like they do in Minecraft, do the following. In R25 or newer, you select the material, then pick "Tag", then "Material", then "Color" in that area. For older versions, first click on the "Color" box next to the "Basic" box at the top of the material editor, then in this area you will see a section below labeled "Color." In this section you will see "Color," "Brightness," "Texture." Just below "Texture" and to the right, "Sampling," which will say "MIP" or "&lt;&lt;Multi." In the menu list for this option choose "None." When you are done selecting, it may still say "&lt;&lt;Multi", but don't worry, you have changed it. See the figure below for how things looked in R22.
 </P>
 <P>
-<img src="images/c4d_texture.jpg" alt="Cinema 4D color material"></a>
+<img src="images/c4d_texture.jpg" alt="Cinema 4D color material">
 </P>
 <P>
 That said, setting the sampling to "None" can give noisy renders. You may want to consider using <a href="#blurry">the high-resolution "1024" or "8192" textures</a> when exporting from Mineways, as these give a blocky appearance and also allow mipmapping to be used for filtering when blocks are distant.
@@ -1260,7 +1260,7 @@ That's about it! I'll mention that you can also import Mineways' VRML files into
 
 <HR>
 <H4 id="houdini">Houdini</H4><p>
-<a href="https://www.sidefx.com/buy/#houdini0"><img id="productLogo" src="images/houdini_icon.jpg" alt="Houdini icon"></a>
+<a href="https://www.sidefx.com/buy/#houdini0"><img class="productLogo" src="images/houdini_icon.jpg" alt="Houdini icon"></a>
 <P>
 Houdini Apprentice can be <a href="https://www.sidefx.com/buy/#houdini0">downloaded for free</a> for non-commercial use. Houdini Apprentice pays attention to the UsdPreview material Mineways produces. Their support for USDA continues to improve, so get the newest version when you can. One nice thing about Houdini is that it can read USDA files from Mineways, allowing more elaborate material descriptions, such as using normal maps. Make sure to have the newest version (at least version 19), as their USD import has improved enormously recently.
 <P>
@@ -1272,7 +1272,7 @@ One thing I did forget to mention in the video narration: at time 1:14, where I 
 
 <HR>
 <H4 id="3dsmax">3DS MAX</H4><p>
-<a href="https://www.autodesk.com/products/3ds-max/overview"><img id="productLogo" src="images/3dsmax_icon.jpg" alt="3DS MAX icon"></a>
+<a href="https://www.autodesk.com/products/3ds-max/overview"><img class="productLogo" src="images/3dsmax_icon.jpg" alt="3DS MAX icon"></a>
 <P>
 Note: <a href="https://www.autodesk.com/education/free-software/3ds-max">3DS MAX is free for students and teachers</a>.
 <P>
@@ -1301,7 +1301,7 @@ For newbies (like me): in a Viewport, middle-mouse button changes the view: mous
 
 <HR>
 <H4 id="maya">Maya</H4><p>
-<a href="https://www.autodesk.com/products/maya/overview"><img id="productLogo" src="images/maya_icon.jpg" alt="Maya icon"></a>
+<a href="https://www.autodesk.com/products/maya/overview"><img class="productLogo" src="images/maya_icon.jpg" alt="Maya icon"></a>
 <P>
 Note: <a href="https://www.autodesk.com/education/free-software/maya">Maya is free for students and teachers</a>.
 <P>
@@ -1327,7 +1327,7 @@ A problem with jmc2obj is that each material must be adjusted by hand. One optio
 <HR>
 <H2 id="sketchfab">Publish to Sketchfab</H2>
 <p>
-<a href="https://sketchfab.com"><img id="productLogo" src="images/sketchfab_icon.jpg" alt="Sketchfab icon"></a>
+<a href="https://sketchfab.com"><img class="productLogo" src="images/sketchfab_icon.jpg" alt="Sketchfab icon"></a>
 <P>
 <a href="https://sketchfab.com">Sketchfab</a> is a free service that lets you upload your models and share them with others; try an example <a href="https://skfb.ly/IQyA">here</a> or look at the end of these instructions. Mineways exports to it in a straightforward fashion, there are just a few steps to get your model up and running. It's always been possible to upload models to Sketchfab, see these <a href="https://web.archive.org/web/20240324122943/https://help.sketchfab.com/hc/en-us/articles/206738956-Minecraft-Mineways">illustrated instructions</a>. With the 4.16 version of Mineways you can now publish directly from Mineways to Sketchfab. Note: you can always export a rendering as usual to an OBJ file and upload the ZIP of the files output to Sketchfab. This will give a somewhat different rendering style, sharp and less shadowed.
 <P>
@@ -1402,7 +1402,7 @@ Here's an example of Sketchfab in action, a model I uploaded. Click on the windo
 If you want to make a 3D print of a model, the easiest way is to use a 3D print service such as <a href="https://sculpteo.com">Sculpteo</a>. The main differences are cost, quality, and speed of delivery. <a href="https://www.hubs.com/">Protolabs Network</a> also has some users with various types of printers, so may be both competitive and fast. There are other 3D print services for consumers, such as <a href="https://i.materialise.com/">i.materialise</a> and <a href="https://ponoko.com">Ponoko</a>, but currently these two do not offer fully-textured 3D printing, just solid color blocks. There are many services offering single-color (i.e., single material, such as plastic) prints, such as any of the above or <a href="https://all3dp.com/1/best-online-3d-printing-service-3d-print-services/">those on this list</a>. Finally, here's <a href="https://all3dp.com/2/minecraft-3d-printing-guide/">a little collection of articles</a> on 3D printing Minecraft, from 2020.
 <P>
 <H3 id="sculpteo">Sculpteo</H3><p>
-<a href="https://www.sculpteo.com"><img id="productLogo" src="images/sculpteo_icon.jpg" alt="Sculpteo icon"></a>
+<a href="https://www.sculpteo.com"><img class="productLogo" src="images/sculpteo_icon.jpg" alt="Sculpteo icon"></a>
 <P>
 Go to the <a href="https://www.sculpteo.com">Sculpteo site</a> and register for an account.
 <P>
@@ -1497,7 +1497,7 @@ Mostly defunct, but FYI and because I like to keep track.
 
 </li><li><a href="https://github.com/webbukkit/dynmap/wiki/Exporting-World-Data-in-Wavefront-OBJ-Format">dynmap</a> has an option to export blocks, even custom blocks, to the OBJ format. I haven't tried it; let me know how you find it.
 
-</li><li><a href="https://web.archive.org/web/20190725040830/http://minecraftprint.com/">MINECRAFT.print()</a> - the site's gone (the link is for what was stored on archive.org), but I'm lisitng them for historical reasons. These guys were first to print Minecraft models, all glory to them! You (used to) run some python scripts from a command line to take a volume and turn it into an STL file. There's a hollowing function (their Companion Cube is not solid, thank heavens). Cody pointed out <a href="https://www.youtube.com/watch?v=Sku5jOTwCP8">this nice little color export</a> someone did using their scripts. All that said, the python script is years out of date and won't work on Minecraft version 1.2 on (Anvil format).
+</li><li><a href="https://web.archive.org/web/20190725040830/http://minecraftprint.com/">MINECRAFT.print()</a> - the site's gone (the link is for what was stored on archive.org), but I'm listing them for historical reasons. These guys were first to print Minecraft models, all glory to them! You (used to) run some python scripts from a command line to take a volume and turn it into an STL file. There's a hollowing function (their Companion Cube is not solid, thank heavens). Cody pointed out <a href="https://www.youtube.com/watch?v=Sku5jOTwCP8">this nice little color export</a> someone did using their scripts. All that said, the python script is years out of date and won't work on Minecraft version 1.2 on (Anvil format).
 
 </li><li><a href="https://software.ultimaker.com/">Cura</a>, the software for the Ultimaker 3D printer, has <a href="https://groups.google.com/forum/#!topic/ultimaker/6FdlKOoJap0">a Minecraft import option</a>, step-by-step instructions <a href="https://www.instructables.com/3D-Print-Minecraft/">here</a>. Again, ancient, but I like to keep track.
 
@@ -1864,7 +1864,7 @@ Redstone Wire (#55)
 <center>Flattened</center>
 </td>
 <td>
-In Mineways wire is show either off or on, baked into the texture, with no gradations.
+In Mineways wire is shown either off or on, baked into the texture, with no gradations.
 When "Split by block type" is used, the redstone wire is separated into up to 16 (identical - you may edit these) materials, "Redstone_Wire_power_15" down to "_power_0" to show how bright the wire should appear. For 1.16, the ability to turn an isolated dot into a cross is not supported in Mineways current.
 </td>
 </tr>
@@ -2059,8 +2059,8 @@ Cake (#92)
 <td>
 <center>Proper geometry</center>
 </td>
-Also see candle.
 <td>
+Also see candle.
 </td>
 </tr>
 
@@ -3271,7 +3271,7 @@ From newest to oldest. The very newest is sometimes unreleased work in progress,
 	<LI>Randomize lily orientation for rendering export (only; 3d printing composite textures would be messy).
 	<LI>Remove Sculpteo from menus, as it no longer has much of a storefront for models.
 	<LI>Other documentation cleanups and updates.
-	<LI>ChannelMixer amd TileMaker updated to properly find barrier and decorated_pot_side textures, as well as the renamed short_grass.
+	<LI>ChannelMixer and TileMaker updated to properly find barrier and decorated_pot_side textures, as well as the renamed short_grass.
 	<LI>JG-RTX and Doku textures updated.
 	</UL>
 
@@ -3484,7 +3484,7 @@ From newest to oldest. The very newest is sometimes unreleased work in progress,
   <LI>Delete lens flare renderSettings. Fog settings will still be output if the Elevation shading option is checked. I still use ambientLightIntensity = 0.01.
   <LI>Improve "cannot read world" error message, noting that the world could be a Bedrock world.
 	<LI>Fix: allow light values to be zero for USD export. Bug fix: a zero value for the "Light scale" value now properly means the external lights (sun and environment) are not exported at all.
-  <LI>TileMaker option "-dcn", version now 3.16: when creating normal map terrain images, now check that the Z value isn't < 128 (force to 128 if it is) or <a href="https://wiki.shaderlabs.org/wiki/LabPBR_Material_Standard">always 255</a> (derive it from X and Y if so), and renormalize the normal to be close to 1.0 if it's far off in length, or has a Z value that goes from 0 to 1 (USD expects -1 to 1). If you don't want cleanup to occur, set "-dcn". Also, fix TileMaker miscount on deleting duplicate heightmaps.
+  <LI>TileMaker option "-dcn", version now 3.16: when creating normal map terrain images, now check that the Z value isn't &lt; 128 (force to 128 if it is) or <a href="https://wiki.shaderlabs.org/wiki/LabPBR_Material_Standard">always 255</a> (derive it from X and Y if so), and renormalize the normal to be close to 1.0 if it's far off in length, or has a Z value that goes from 0 to 1 (USD expects -1 to 1). If you don't want cleanup to occur, set "-dcn". Also, fix TileMaker miscount on deleting duplicate heightmaps.
   <LI>ChannelMixer version now 1.11: clean up typo in warning message about duplicate file found.
   <LI>Update documentation: update Houdini how-to, and mention <a href="https://github.com/erich666/McUsd">my McUsd test scene project</a> (now moved to <a href="https://github.com/usd-wg/assets/tree/main/full_assets/McUsd">here</a>).
   <LI>Update JG-RTX terrain images.
@@ -3976,7 +3976,7 @@ Call this one the "Minutia Release," as <a href="https://www.reddit.com/r/Minecr
 <LI>Observer blocks' powered state is now shown properly for 1.13 on (it worked under old 1.12 Minecraft format).
 <LI>Shulker boxes now have orientations, and the default (no color given) shulker box is now purple (it should be a pale purple, but that's a lot more work and on the TODO list).
 <LI>Torches now have bottoms.
-<LI>Grass, dirt, coarse dirt, podzol, mycellium, grass path, sand, red sand, netherrack, and bedrock (180 degrees only) have their top and bottom faces randomly rotated, similar to how Minecraft does it, to break up repetition in large expanses of the block.
+<LI>Grass, dirt, coarse dirt, podzol, mycelium, grass path, sand, red sand, netherrack, and bedrock (180 degrees only) have their top and bottom faces randomly rotated, similar to how Minecraft does it, to break up repetition in large expanses of the block.
 <LI>Better randomization functions added for plant placement, bamboo texturing, and chorus plant sections.
 <LI>The default red bed tiles are updated to 1.15 versions. Still no colored beds, nor beds with solid legs.
 <LI>Chests, scaffolding, and campfires (including burning ones - go figure) can now be waterlogged, as in Minecraft.
@@ -3986,7 +3986,7 @@ Call this one the "Minutia Release," as <a href="https://www.reddit.com/r/Minecr
 <LI>If farmland moisture level is not fully wet (0x7), output dry farmland.
 <LI>Make average wet farmland map color brighter on the map.
 <LI>Mycellium blocks are now snowy on their sides when there is snow on top of them.
-<LI>If individual snowy grass, podzol, or mycellium blocks are exported, they will have snow on their tops.
+<LI>If individual snowy grass, podzol, or mycelium blocks are exported, they will have snow on their tops.
 <LI>Improve error message and behavior for when someone attempts to read in a Minecraft Bedrock world.
 </UL>
 
@@ -4174,7 +4174,7 @@ Worked around critical export bug: strange memory corruption from GetSaveFileNam
 
 <LI>Version 6.02, 9/14/2018 - <a href="https://github.com/erich666/Mineways/tags">source</a>.
 <BR>
-Fixed critical tiny model bug: models with torches were scaled down to a tiny size. Added <a href="scripting.html#sketchfab">Sketchfab scripting</a> <I>(thanks, Aur&3acute;lien!), moved to zlib 1.2.11 (sadly, doing so does not fix the 32 bit version's crash on startup in this library)</I>.
+Fixed critical tiny model bug: models with torches were scaled down to a tiny size. Added <a href="scripting.html#sketchfab">Sketchfab scripting</a> <I>(thanks, Aur&eacute;lien!), moved to zlib 1.2.11 (sadly, doing so does not fix the 32 bit version's crash on startup in this library)</I>.
 
 <LI>Version 6.01, 8/6/2018 - <a href="https://github.com/erich666/Mineways/tags">source</a>.
 <BR>
@@ -4438,7 +4438,7 @@ See <a href="https://sketchfab.com/3d-models/sampler-mineways-v501-53f7adafaca44
 <LI>Version 2.15, 8/28/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Added "fatten lesser blocks" option, so that small features that are printed are less likely to snap off during manufacture. Removed "flatten blocks" option, since it's never turned off by anyone nowadays. Numerous minor tiled texture fixes. Fixed farmland output for printing. Added correct bed, cactus, and redstone repeater output for rendering and "lesser" 3D printing. Added sloped rails for 3D printing when "lesser" is on. Cauldrons with water levels added. Dragon egg geometry added. Command and beacon blocks added (default terrain.png only; beacon block is currently at 8,11), along with cobblestone walls, flower pots, carrots, potatoes, and wooden buttons.
 <LI>Version 2.14, 8/4/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Vines not exporting for 3D printing when the "lesser" feature was on. Fixed. Thanks to Sterling Babcock for reporting this bug.
 <LI>Version 2.13, 8/4/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Shapeways redesigned its upload page, now millimeters is the default model unit. Changed Mineways to export in millimeters by default, rewrote the documentation for Shapeways export.
-<LI>Version 2.12, 8/3/2012 - <<a href="https://github.com/erich666/Mineways/tags">source</a> - critical bug fix for VRML export, I introduced a bug in version 2.11, in which the first few faces would not be exported. Thanks to Jonah Shafer for reporting this bug.
+<LI>Version 2.12, 8/3/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - critical bug fix for VRML export, I introduced a bug in version 2.11, in which the first few faces would not be exported. Thanks to Jonah Shafer for reporting this bug.
 <LI>Version 2.11, 8/2/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Added water and lava level export that matches Minecraft's; this always exports for rendering, and for 3D printing only when the <a href="#lesser">"lesser"</a> option is checked. Support sideways logs and upside-down levers in 1.3.1. Bug fixes: flipped tiles on "lesser" objects so they properly matched left and right. Rewrite of the UV texture coordinate system in anticipation of major changes for full support of Minecraft 1.3.1 (modest reduction of number of UV coordinates saved). Mineways will mostly work with MC 1.3.1, but note that 1.3.1 texture packs used with Mineways will make chests disappear (thanks, Mojang). Major rework is needed to fix this mismatch; the default texture pack will work fine for everything but Emerald blocks.
 <LI>Version 2.10, 7/24/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Fences, gates, doors, trapdoors, and sign posts are now exported for printing when the "lesser" option is used; see more details <a href="#lesser">here</a>. Options for tailoring OBJ export, and improved documentation on exporting to renderers.
 <LI>Version 2.09, 7/20/2012 - <a href="https://github.com/erich666/Mineways/tags">source</a> - Many new blocks have been added for rendering and for printing. These blocks are exported by default for rendering, and can be exported for 3D printing, by using the <a href="#lesser">"Export lesser blocks" option</a>. This feature is experimental (fences and fence gates are highly likely to break off, for example), and works with <a href="https://sculpteo.com">Sculpteo</a> but not Shapeways. See more details <a href="#lesser">here</a>. Flowers, mushrooms, tall grass, dead bush, saplings, and stems now are visible on the map and print as flattened decals (if you don't like this, disable using a <a href="#cullschemes">culling scheme</a>). 
@@ -4486,7 +4486,7 @@ This is the wish list, in rough order of personal interest and bang for the buck
 <LI>Add a script-only "change the random shift of grass, etc." scale factor, 1 by default, 0 means don't jitter.
 <LI>Process beds the same as chests, at least adding the red bed in this way. Careful of 1.15 vs. 1.13 differences.
 <LI>Head, sign, and banner support (among others). Realistically, probably just head support, since the others would be a huge amount of work to emulate and could soak up a lot of texture memory. I recommend using <a href="https://bramstout.nl/en/miex/">MiEx</a> instead, if you can use USD import.
-<LI>TileMaker could "bleed" real pixels' colors into areas where alpha == 0, i.e., <href="https://asawicki.info/articles/alpha_test.php5">dilation</a>. This is done to a limited extent in Mineways itself; it could be done in TileMaker more thoroughly, and done only once, which would speed up export itself (which does this bleeding every single export). Problem with doing this is backwards compatibility.
+<LI>TileMaker could "bleed" real pixels' colors into areas where alpha == 0, i.e., <a href="https://asawicki.info/articles/alpha_test.php5">dilation</a>. This is done to a limited extent in Mineways itself; it could be done in TileMaker more thoroughly, and done only once, which would speed up export itself (which does this bleeding every single export). Problem with doing this is backwards compatibility.
 <LI>Better USD instancing for water and lava, as right now a full block is what gets generated. Use "level" attribute?
 <LI>Perhaps update redstone in 1.13 a bit with directionality and on/off, getting rid of distance. Can't do the "go up the side of the block" property, though, that would be 4 more bits. See next item:
 <LI>Contemplate someday moving to a 16-bit data value instead of 8, and maybe a 16-bit type data value. If done, blocks could more precisely be generated (e.g., walls could work perfectly, redstone dots would work) and instancing for USD could be much better supported. Could be done in conjunction with a "max height" dynamic allocation of chunks, freeing up memory that currently is entirely air.
