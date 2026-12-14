@@ -218,7 +218,10 @@ On master, removing HIGH_BIT promotion will break >255 block IDs silently.
     the index as a swatch need `TILES_ENTRY(i)`; loops that only read the table (e.g., using `txrX/txrY`) use `gTilesTable[i]`.
 - TileMaker's chest/shelf/copper-chest tile runs also wrap at 16 columns (they live in the left half); `poplar_shelf` is pinned at 20-22,0.
 - Old 16-wide terrainBase/terrainExt files are detected (height > 3*width) and widened on load, in both TileMaker and Mineways.
-- The embedded fallback `Win/terrainExtData.*` is 512x1280 (16px tiles x 32 wide). Regenerate with `TileMaker -i terrainBase.png -nt -t 16`, then dump to C arrays.
+- The embedded fallback `Win/terrainExtData.*` is 512x1280 (16px tiles x 32 wide). Regenerate with `TileMaker -i terrainBase.png -nt -t 16`, then dump to C arrays. Since
+  terrainBase.png is already 512x1280, dumping it directly gives the same file: `#include "stdafx.h"`, the width/height ints, then `unsigned char gTerrainExt[] = {` with four
+  `r,g,b,a` pixels per line joined by `, `, lines ending in `,` (none on the last), then `};`, LF line endings. Dumping the previous terrainBase.png should reproduce the
+  committed file byte for byte, which checks the format; then only the changed tiles should differ.
 - Output texture resolution is `2 * terrain width` (was `4 *` when 16 wide), so the memory use and swatch capacity are about what they were.
 - Test: `Mineways.exe -headless script.mwscript` with "Export all textures to three large images"; the process exit crash (0xC0000005) also happens in HEAD, so ignore it.
 
@@ -257,6 +260,43 @@ On master, removing HIGH_BIT promotion will break >255 block IDs silently.
 - Testing: export the debug worlds' block layer (y 70) from both versions, then `tools/compare_debug_worlds.cs` (load with Add-Type) decodes each state from the chunks and compares its
   exported geometry between the two worlds by position (the OBJ is centred on the selection: world = OBJ + 256). Result on 26.2 vs 26.3: 32,132 of 32,363 states identical; the rest are
   float noise (signs) and per-position random geometry (chorus plant). Debug worlds hold states that cannot occur in play, so it's a stress test, not the goal.
+
+## Minecraft 26.4 (DataVersion 5136, "Deep Freeze") blocks
+
+26.4 added only blocks. Where each one lives (reusing families with room, as for 26.2/26.3):
+
+| Blocks | Stored as |
+|---|---|
+| polished_calcite, polished_calcite_bricks, chiseled_packed_ice, chiseled_soulshale, packed_ice_bricks, snow_bricks | Stone (1) subtypes 25-30 |
+| calcite_pillar | Hay (170) subtype 3, `AXIS_PROP`; getSwatch uses `endLoc`/`sideLoc` (its end and side tiles are not side by side) |
+| brittle_ice, age 0-3 | Frosted ice (212) with `BIT_16`, `AGE_PROP`; swatch (5,9) + age |
+| calcite / polished_calcite / polished_calcite_brick / packed_ice_brick / snow_brick slabs | Crimson slab (105, +256) `BIT_32` subtypes 0-4; polished calcite slab has its own side tile (19,1) |
+| the five walls | Wall (139) subtypes 32-36 (mask `0x3f`) |
+| the five stairs | New types 561-565 (`BLOCK_CALCITE_STAIRS` ...) |
+| ice_crystal | New type 566, `AMETHYST_PROP`; same `cross` model as amethyst_cluster, light 4 (no other new block emits) |
+| icicle | Pointed dripstone (134, +256) `BIT_32`, `DRIPSTONE_PROP`; `attached` is 0x80 |
+
+- Masks widened for this (the blockInfo row mask must cover the computed one, or Debug asserts): cobblestone wall 0x1f->0x3f, frosted ice 0x00->0x10, crimson slab and
+  double slab 0x17->0x37, pointed dripstone 0x10->0x30. `RetrieveBlockSubname`, `GetBlockDataColor`, `testBlock` (Block Test World) and getSwatch all got matching cases.
+- **Icicle model** (ObjFileManip.cpp, the `BLOCK_POINTED_DRIPSTONE` case; dripstone without `BIT_32` is still a `BB_FULL_CROSS` billboard): from the jar's
+  `template_icicle` / `template_icicle_base`. Two crossed planes, (-2.182,0,8)-(18.182,16,8) and (8,0,-2.182)-(8,16,18.182), rotated 45 degrees about Y at (8,8,8) with no
+  rescale. `attached` adds a 0.1-pixel-thick frame (a top plate with icicle_top, four side plates with icicle_side). Thickness picks the tile from tip, tip_merge, frustum,
+  middle, base (22-23,1 and 16-18,2). Pointing down is the model as is. Pointing up, the blockstate uses z 180 for an unattached icicle but x 180 for an attached one, so it is
+  `saveRotatedModel(..., 180, attached ? 0 : 180, false)` (z180 = x180 then y180). Unlike dripstone, icicles have **no random XZ offset** (no offsetType in Blocks.class).
+- The `.schem` writer emits `attached` only for `BIT_32` dripstone. A no-properties icicle defaults to `attached=false,thickness=tip,vertical_direction=up` (from the debug world;
+  an earlier hand-written guess of attached=true was wrong).
+- **Jukebox:** new bottom tile (6,33) (`SWATCH_SWITCH_SIDE_BOTTOM`). 26.4 added `playlist_mode` (non-graphical): kept in bit 0x02 next to `has_record` (0x01) so it round-trips,
+  and written to .schem only when true so older versions still read the file. Without it a Debug build asserts on the unknown property.
+- tiles.h: 22 new tiles. Left-half gaps were filled first (6-7,8; 5-8,9; 5-6,33), then the right half (23,0; 16-23,1; 16-20,2). The icicle tiles are `SBIT_DECAL` with
+  clamping like dripstone. Each line has a `// 26.4` comment.
+- Testing that worked:
+  - `26_4 Debug World`: Debug export of y 70 (individual blocks, individual textures, separate types, Center model: no; selection 0,70,0 to 400,70,400, so OBJ = world
+    coordinates). Compared by state (not position, since new blocks shift the layout) against the 26.3 debug world with `tools/compare_debug_worlds.cs`: 35,664 states
+    identical, the rest chorus plant (random) and one wall torch whose neighbour reaches into its cell. For the new blocks, replace every `usemtl` with one name and
+    compare each state's geometry with a twin: new stairs/slabs/walls vs stone_brick_*, ice_crystal vs amethyst_cluster: all 1,242 identical.
+  - The 26.4 debug world has no brown_mushroom or red_mushroom at y 70 (26.3's does); that is the world, not Mineways.
+  - `ice cave` world (player at 172,-9,206): six hanging icicle states, ice crystals, brittle ice; checked in-game by the maintainer.
+  - A generated .schem with all 52 new states (all 20 icicle combinations, every brittle ice age and ice crystal facing) round-trips unchanged.
 
 ## Culling Scheme system (Win/CullingSchemes.cpp/.h, plus hooks)
 
