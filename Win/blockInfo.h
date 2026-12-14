@@ -429,7 +429,7 @@ typedef struct Options {
 } Options;
 
 // number of blocks with entries in block info table (max number at bottom + 1) - now that 255 is used, we need this
-#define NUM_BLOCKS_DEFINED 561
+#define NUM_BLOCKS_DEFINED 567
 // number of official Minecraft blocks (no longer needed - we used to have the block after everything be special)
 #define NUM_BLOCKS_STANDARD NUM_BLOCKS_DEFINED
 // number of blocks we want to show on the map (no longer needed - includes the unknown one)
@@ -1136,4 +1136,13 @@ enum block_types {
     BLOCK_RED_SHRUB = 559,   // was 396 (140 + TYPE_HIGH_BIT1), which the translation table couldn't tell from potted cactus (140, CACTUS_FIELD)
     BLOCK_CUSHION = 560,   // an entity, not a block (see addCushions() in MinewaysMap.cpp): bits 0xF are the color, as for wool, bits 0x30 the facing, yaw / 90 (0 = south, 1 = west, 2 = north, 3 = east),
                            // bits 0x780 how far below its block it sits, in sixteenths (see CUSHION_DROP)
+    // 26.4. Its other new blocks are subtypes: polished calcite, polished calcite bricks, chiseled packed ice, chiseled soulshale, packed ice bricks
+    // and snow bricks of BLOCK_STONE; calcite pillar of BLOCK_HAY; brittle ice of BLOCK_FROSTED_ICE (BIT_16); the icicle of BLOCK_POINTED_DRIPSTONE
+    // (BIT_32, with 0x80 for attached); the slabs of BLOCK_CRIMSON_SLAB (BIT_32); and the walls of BLOCK_COBBLESTONE_WALL (32 and up).
+    BLOCK_CALCITE_STAIRS = 561,
+    BLOCK_POLISHED_CALCITE_STAIRS = 562,
+    BLOCK_POLISHED_CALCITE_BRICK_STAIRS = 563,
+    BLOCK_PACKED_ICE_BRICK_STAIRS = 564,
+    BLOCK_SNOW_BRICK_STAIRS = 565,
+    BLOCK_ICE_CRYSTAL = 566,    // bits 0x1c are the facing, as for BLOCK_AMETHYST_BUD: down, up, north, south, west, east
 };

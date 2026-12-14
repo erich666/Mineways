@@ -104,6 +104,19 @@ $old = Scan $OldWorld
 $rows = New-Object Collections.Generic.List[object]
 $notes = New-Object Collections.Generic.List[string]
 
+# The one combination of the property values seen in $comp (the states listed with properties) that is not listed, or $null.
+# Fails when the default has a value that no other state has (e.g. a block whose only property is axis).
+function MissingCombination($comp) {
+    $vals = @{}
+    foreach ($c in $comp) { foreach ($kv in $c.Split(',')) { $kk = $kv.Split('='); if (-not $vals.ContainsKey($kk[0])) { $vals[$kk[0]] = New-Object Collections.Generic.HashSet[string] }; [void]$vals[$kk[0]].Add($kk[1]) } }
+    $keys = @($vals.Keys | Sort-Object)
+    $combos = New-Object Collections.Generic.List[string]; $combos.Add('')
+    foreach ($k in $keys) { $next = New-Object Collections.Generic.List[string]; foreach ($cb in $combos) { foreach ($v in ($vals[$k] | Sort-Object)) { $next.Add($(if ($cb) { "$cb,$k=$v" } else { "$k=$v" })) } }; $combos = $next }
+    $have = New-Object Collections.Generic.HashSet[string]; foreach ($c in $comp) { [void]$have.Add($c) }
+    $missing = @($combos | Where-Object { -not $have.Contains($_) })
+    if ($missing.Count -eq 1) { $missing[0] } else { $null }
+}
+
 foreach ($name in ($new.Keys | Sort-Object)) {
     if ($name -notlike 'minecraft:*') { continue }
     $N = $new[$name]
@@ -115,18 +128,17 @@ foreach ($name in ($new.Keys | Sort-Object)) {
         if ($oprops.Count -eq 0) { continue }   # no properties, nothing to add
         $missing = @($oprops | Where-Object { -not $N.Contains($_) })
         if ($hasDef -and $missing.Count -eq 1) { $rows.Add([pscustomobject]@{ Name = $short; Props = $missing[0] }) }
-        else { $notes.Add("$short : could not tell the default (old states not in new: $($missing.Count), default seen: $hasDef)") }
+        else {
+            # e.g. the block gained a property, so no old state is listed in the new world: use the missing combination instead
+            $m = $null; if ($hasDef -and $comp.Count) { $m = MissingCombination $comp }
+            if ($m) { $rows.Add([pscustomobject]@{ Name = $short; Props = $m }); $notes.Add("$short : properties changed, default from the missing combination") }
+            else { $notes.Add("$short : could not tell the default (old states not in new: $($missing.Count), default seen: $hasDef)") }
+        }
     } else {
         # only in the new world: use the missing combination of the values seen
         if ($comp.Count -eq 0) { continue }
-        $vals = @{}
-        foreach ($c in $comp) { foreach ($kv in $c.Split(',')) { $kk = $kv.Split('='); if (-not $vals.ContainsKey($kk[0])) { $vals[$kk[0]] = New-Object Collections.Generic.HashSet[string] }; [void]$vals[$kk[0]].Add($kk[1]) } }
-        $keys = @($vals.Keys | Sort-Object)
-        $combos = New-Object Collections.Generic.List[string]; $combos.Add('')
-        foreach ($k in $keys) { $next = New-Object Collections.Generic.List[string]; foreach ($cb in $combos) { foreach ($v in ($vals[$k] | Sort-Object)) { $next.Add($(if ($cb) { "$cb,$k=$v" } else { "$k=$v" })) } }; $combos = $next }
-        $have = New-Object Collections.Generic.HashSet[string]; foreach ($c in $comp) { [void]$have.Add($c) }
-        $missing = @($combos | Where-Object { -not $have.Contains($_) })
-        if ($hasDef -and $missing.Count -eq 1) { $rows.Add([pscustomobject]@{ Name = $short; Props = $missing[0] }); $notes.Add("$short : new block, default from the missing combination") }
+        $m = $null; if ($hasDef) { $m = MissingCombination $comp }
+        if ($m) { $rows.Add([pscustomobject]@{ Name = $short; Props = $m }); $notes.Add("$short : new block, default from the missing combination") }
         else { $notes.Add("$short : new block, could not tell the default") }
     }
 }

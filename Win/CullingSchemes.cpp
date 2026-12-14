@@ -95,6 +95,13 @@ bool isBlockCulled(int type, int dataVal)
 static wchar_t gLastItemSelected[255];
 static int gLocalCountForNames = 1;
 
+// Is this the size of a saved scheme we can read? The current size, or an older one with fewer entries (see NUM_CULL_ENTRIES_COMPATIBLE),
+// whose missing entries are left as read in, zero, i.e., shown.
+static bool cullingSchemeSizeOK(DWORD csLen)
+{
+    return csLen <= sizeof(CullingScheme) && csLen >= offsetof(CullingScheme, culled) + NUM_CULL_ENTRIES_COMPATIBLE;
+}
+
 static bool validateCullingScheme(CullingScheme* cs)
 {
     if (cs->id <= 0)
@@ -153,7 +160,7 @@ int CullingManager::next(int id, CullingScheme* cs)
         LONG result = RegEnumValue(key, id, name, &nameLen, NULL, &type, (LPBYTE)&candidate, &csLen);
         id++;
         if (result == ERROR_NO_MORE_ITEMS) return 0;
-        if (result == ERROR_SUCCESS && type == REG_BINARY && csLen == sizeof(CullingScheme) &&
+        if (result == ERROR_SUCCESS && type == REG_BINARY && cullingSchemeSizeOK(csLen) &&
             validateCullingScheme(&candidate)) {
             *cs = candidate;
             return id;
@@ -177,7 +184,7 @@ void CullingManager::load(CullingScheme* cs)
     DWORD csLen = sizeof(CullingScheme);
     DWORD type = 0;
     LONG result = RegQueryValueEx(key, keyname, NULL, &type, (LPBYTE)&candidate, &csLen);
-    if (result == ERROR_SUCCESS && type == REG_BINARY && csLen == sizeof(CullingScheme) &&
+    if (result == ERROR_SUCCESS && type == REG_BINARY && cullingSchemeSizeOK(csLen) &&
         candidate.id == id && validateCullingScheme(&candidate)) {
         *cs = candidate;
         return;

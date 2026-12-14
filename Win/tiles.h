@@ -125,7 +125,7 @@ static struct {
     { 20,  0, 511, 0, L"MWO_poplar_shelf_front", L"", SWATCH_REPEAT_ALL },
     { 21,  0, 511, 0, L"MWO_poplar_shelf_back", L"", SWATCH_REPEAT_ALL },
     { 22,  0, 511, 0, L"MWO_poplar_shelf_powered", L"", SWATCH_REPEAT_ALL },
-    { 23,  0,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
+    { 23,  0, 170, 0, L"calcite_pillar_side", L"", SWATCH_REPEAT_ALL },	// 26.4
     { 24,  0, 557, 0, L"shelf_mushroom_stage0", L"", SWATCH_CLAMP_ALL | SBIT_CUTOUT_GEOMETRY, 2, 2 },	// 32x32 image (anchor), covers 24-25,0-1
     { 25,  0,   0, 0, L"", L"", SWATCH_REPEAT_ALL, -1, 0 },	// member of shelf_mushroom_stage0 at 24,0
     { 26,  0, 557, 0, L"shelf_mushroom_stage1", L"", SWATCH_CLAMP_ALL | SBIT_CUTOUT_GEOMETRY, 2, 2 },	// 32x32 image (anchor), covers 26-27,0-1
@@ -150,14 +150,14 @@ static struct {
     { 13,  1,  39, 0, L"brown_mushroom", L"mushroom_brown", SBIT_CLAMP_BOTTOM | SBIT_DECAL },
     { 14,  1,   6, 0, L"jungle_sapling", L"sapling_jungle", SBIT_CLAMP_BOTTOM | SBIT_DECAL },
     { 15,  1,  51, 0, L"fire_0", L"fire_layer_0", SBIT_CLAMP_BOTTOM | SBIT_DECAL },	// input is fire animation strip - ignoring fire_1
-    { 16,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 17,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 18,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 19,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 20,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 21,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 22,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 23,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
+    { 16,  1, 170, 0, L"calcite_pillar_top", L"", SWATCH_REPEAT_ALL },	// 26.4
+    { 17,  1,   1, 0, L"polished_calcite", L"", SWATCH_REPEAT_ALL },	// 26.4
+    { 18,  1,   1, 0, L"polished_calcite_bricks", L"", SWATCH_REPEAT_ALL },	// 26.4
+    { 19,  1, 361, 0, L"polished_calcite_slab_side", L"", SWATCH_REPEAT_ALL },	// 26.4
+    { 20,  1,   1, 0, L"chiseled_soulshale", L"", SWATCH_REPEAT_ALL },	// 26.4
+    { 21,  1, 566, 0, L"ice_crystal", L"", SBIT_CLAMP_BOTTOM | SBIT_DECAL },	// 26.4
+    { 22,  1, 390, 0, L"icicle_tip", L"", SWATCH_CLAMP_BOTTOM_AND_TOP | SBIT_DECAL },	// 26.4
+    { 23,  1, 390, 0, L"icicle_tip_merge", L"", SWATCH_CLAMP_BOTTOM_AND_TOP | SBIT_DECAL },	// 26.4
     { 24,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL, 0, -1 },	// member of shelf_mushroom_stage0 at 24,0
     { 25,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL, -1, -1 },	// member of shelf_mushroom_stage0 at 24,0
     { 26,  1,   0, 0, L"", L"", SWATCH_REPEAT_ALL, 0, -1 },	// member of shelf_mushroom_stage1 at 26,0
@@ -182,11 +182,11 @@ static struct {
     { 13,  2,  61, 0, L"furnace_side", L"", SWATCH_REPEAT_SIDES_ELSE_CLAMP },
     { 14,  2,  23, 0, L"dispenser_front", L"dispenser_front_horizontal", SWATCH_REPEAT_SIDES_ELSE_CLAMP },
     { 15,  2,  23, 0, L"dispenser_front_vertical", L"", SWATCH_REPEAT_ALL }, // ADD-IN; instead, input could be second fire animation strip "fire_layer_1" - TODO use both fire tiles?
-    { 16,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 17,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 18,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 19,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    { 20,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
+    { 16,  2, 390, 0, L"icicle_frustum", L"", SWATCH_CLAMP_BOTTOM_AND_TOP | SBIT_DECAL },	// 26.4
+    { 17,  2, 390, 0, L"icicle_middle", L"", SWATCH_TILE_BOTTOM_AND_TOP | SBIT_DECAL },	// 26.4
+    { 18,  2, 390, 0, L"icicle_base", L"", SWATCH_CLAMP_BOTTOM_AND_TOP | SBIT_DECAL },	// 26.4
+    { 19,  2, 390, 0, L"icicle_side", L"", SBIT_REPEAT_SIDES | SBIT_CLAMP_BOTTOM | SBIT_DECAL },	// 26.4
+    { 20,  2, 390, 0, L"icicle_top", L"", SWATCH_REPEAT_ALL },	// 26.4
     { 21,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
     { 22,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
     { 23,  2,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
@@ -364,8 +364,8 @@ static struct {
     {  3,  8,  93, 0, L"repeater", L"repeater_off", SWATCH_REPEAT_ALL },
     {  4,  8,  18, 0, L"spruce_leaves", L"leaves_spruce", SWATCH_REPEAT_ALL | SBIT_DECAL | SBIT_LEAVES | SBIT_SYNTHESIZED },
     {  5,  8, 179, 0, L"red_sandstone_bottom", L"", SWATCH_REPEAT_ALL },	// ADD-IN 1.8
-    {  6,  8,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_feet_top; beds now use their block textures, rows 16-23, columns 16-31
-    {  7,  8,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_head_top; beds now use their block textures, rows 16-23, columns 16-31
+    {  6,  8,   1, 0, L"packed_ice_bricks", L"", SWATCH_REPEAT_ALL },	// 26.4
+    {  7,  8,   1, 0, L"chiseled_packed_ice", L"", SWATCH_REPEAT_ALL },	// 26.4
     {  8,  8, 103, 0, L"melon_side", L"", SWATCH_REPEAT_ALL },
     {  9,  8, 103, 0, L"melon_top", L"", SWATCH_REPEAT_ALL },
     { 10,  8, 118, 0, L"cauldron_top", L"", SWATCH_CLAMP_ALL | SBIT_CUTOUT_GEOMETRY },
@@ -395,10 +395,10 @@ static struct {
     {  2,  9,  35, 0, L"lime_wool", L"wool_colored_lime", SWATCH_REPEAT_ALL },
     {  3,  9,  94, 0, L"repeater_on", L"", SWATCH_REPEAT_ALL },
     {  4,  9, 102, 0, L"glass_pane_top", L"", SWATCH_REPEAT_ALL | SBIT_CUTOUT_GEOMETRY },
-    {  5,  9,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_feet_end; beds now use their block textures, rows 16-23, columns 16-31
-    {  6,  9,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_feet_side; beds now use their block textures, rows 16-23, columns 16-31
-    {  7,  9,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_head_side; beds now use their block textures, rows 16-23, columns 16-31
-    {  8,  9,   0, 0, L"", L"", SWATCH_REPEAT_ALL },	// was MW_bed_head_end; beds now use their block textures, rows 16-23, columns 16-31
+    {  5,  9, 212, 0, L"brittle_ice_0", L"", SWATCH_REPEAT_ALL },	// 26.4
+    {  6,  9, 212, 0, L"brittle_ice_1", L"", SWATCH_REPEAT_ALL },	// 26.4
+    {  7,  9, 212, 0, L"brittle_ice_2", L"", SWATCH_REPEAT_ALL },	// 26.4
+    {  8,  9, 212, 0, L"brittle_ice_3", L"", SWATCH_REPEAT_ALL },	// 26.4
     {  9,  9,  17, 0, L"jungle_log", L"log_jungle", SWATCH_REPEAT_ALL },
     { 10,  9, 118, 0, L"cauldron_side", L"", SWATCH_REPEAT_SIDES_ELSE_CLAMP | SBIT_CUTOUT_GEOMETRY },
     { 11,  9, 118, 0, L"cauldron_bottom", L"", SWATCH_REPEAT_ALL | SBIT_CUTOUT_GEOMETRY },
@@ -1163,8 +1163,8 @@ static struct {
     {  2, 33, 218, 0, L"observer_front", L"", SWATCH_REPEAT_ALL },
     {  3, 33, 218, 0, L"observer_side", L"", SWATCH_REPEAT_ALL },
     {  4, 33, 218, 0, L"observer_top", L"", SWATCH_REPEAT_ALL },   // alternate name is Sphax BD Craft
-    {  5, 33,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
-    {  6, 33,   0, 0, L"", L"", SWATCH_REPEAT_ALL },
+    {  5, 33,   1, 0, L"snow_bricks", L"", SWATCH_REPEAT_ALL },	// 26.4
+    {  6, 33,  84, 0, L"jukebox_bottom", L"", SWATCH_REPEAT_ALL },	// 26.4; jukebox now has its own bottom texture
     {  7, 33, 313, 0, L"dried_kelp_top", L"", SWATCH_REPEAT_ALL },  // 1.13 starts here
     {  8, 33, 313, 0, L"dried_kelp_side", L"dried_kelp_side_a", SWATCH_REPEAT_ALL },    // alt bedrock; there's also a side_b
     {  9, 33, 313, 0, L"dried_kelp_bottom", L"", SWATCH_REPEAT_ALL },

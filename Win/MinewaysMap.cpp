@@ -1303,6 +1303,18 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
             return "Sulfur Bricks";
         case 24: // chiseled_sulfur
             return "Chiseled Sulfur";
+        case 25: // polished_calcite
+            return "Polished Calcite";
+        case 26: // polished_calcite_bricks
+            return "Polished Calcite Bricks";
+        case 27: // chiseled_packed_ice
+            return "Chiseled Packed Ice";
+        case 28: // chiseled_soulshale
+            return "Chiseled Soulshale";
+        case 29: // packed_ice_bricks
+            return "Packed Ice Bricks";
+        case 30: // snow_bricks
+            return "Snow Bricks";
         }
         break;
 
@@ -1770,7 +1782,7 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
     case BLOCK_CRIMSON_SLAB:
         // a little wasteful if the default is returned after all
         strcpy_s(gConcatString, 100, (type == BLOCK_CRIMSON_DOUBLE_SLAB) ? "Double " : "");
-        switch (dataVal & 0x17)
+        switch (dataVal & 0x37)
         {
         default:
             assert(0);
@@ -1818,6 +1830,21 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
             break;
         case BIT_16 | 6: // poplar slab
             strcat_s(gConcatString, 100, "Poplar Slab");
+            break;
+        case BIT_32 | 0: // calcite
+            strcat_s(gConcatString, 100, "Calcite Slab");
+            break;
+        case BIT_32 | 1: // polished_calcite
+            strcat_s(gConcatString, 100, "Polished Calcite Slab");
+            break;
+        case BIT_32 | 2: // polished_calcite_bricks
+            strcat_s(gConcatString, 100, "Polished Calcite Brick Slab");
+            break;
+        case BIT_32 | 3: // packed_ice_bricks
+            strcat_s(gConcatString, 100, "Packed Ice Brick Slab");
+            break;
+        case BIT_32 | 4: // snow_bricks
+            strcat_s(gConcatString, 100, "Snow Brick Slab");
             break;
         }
         return gConcatString;
@@ -1952,7 +1979,7 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
         break;
 
     case BLOCK_COBBLESTONE_WALL:
-        switch (dataVal & 0x1f) {
+        switch (dataVal & 0x3f) {
         default:
             assert(0);
             break;
@@ -2021,6 +2048,16 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
             return "Polished Sulfur Wall";
         case 31:    // sulfur_brick_wall
             return "Sulfur Brick Wall";
+        case 32:    // calcite_wall
+            return "Calcite Wall";
+        case 33:    // polished_calcite_wall
+            return "Polished Calcite Wall";
+        case 34:    // polished_calcite_brick_wall
+            return "Polished Calcite Brick Wall";
+        case 35:    // packed_ice_brick_wall
+            return "Packed Ice Brick Wall";
+        case 36:    // snow_brick_wall
+            return "Snow Brick Wall";
         }
         break;
 
@@ -2689,6 +2726,8 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
             return "Block of Bamboo";
         case 2:
             return "Block of Stripped Bamboo";
+        case 3:
+            return "Calcite Pillar";
         }
         break;
 
@@ -2958,7 +2997,7 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
         break;
 
     case BLOCK_POINTED_DRIPSTONE:
-        switch (dataVal & BIT_16)
+        switch (dataVal & (BIT_16 | BIT_32))
         {
         default:
             assert(0);
@@ -2967,7 +3006,14 @@ const char* RetrieveBlockSubname(int type, int dataVal) // , WorldBlock* block),
             break;
         case BIT_16:
             return "Sulfur Spike";
+        case BIT_32:
+            return "Icicle";
         }
+        break;
+
+    case BLOCK_FROSTED_ICE:
+        if (dataVal & BIT_16)
+            return "Brittle Ice";
         break;
 
     }
@@ -3227,7 +3273,7 @@ unsigned int GetBlockDataColor(int type, int dataVal)
 
     case BLOCK_CRIMSON_DOUBLE_SLAB:
     case BLOCK_CRIMSON_SLAB:
-        switch (dataVal & 0x17)
+        switch (dataVal & 0x37)
         {
         default:
         case 0:
@@ -3260,6 +3306,16 @@ unsigned int GetBlockDataColor(int type, int dataVal)
             return 0xBCAB5C;
         case BIT_16 | 6: // poplar
             return 0x978B80;
+        case BIT_32 | 0: // calcite
+            return 0xDFE0DD;
+        case BIT_32 | 1: // polished_calcite
+            return 0xD9DAD9;
+        case BIT_32 | 2: // polished_calcite_bricks
+            return 0xD4D5D5;
+        case BIT_32 | 3: // packed_ice_bricks
+            return 0x85A6ED;
+        case BIT_32 | 4: // snow_bricks
+            return 0xEEF9F9;
         }
 
     case BLOCK_WEEPING_VINES:
@@ -3348,6 +3404,18 @@ unsigned int GetBlockDataColor(int type, int dataVal)
             return 0xBCAB5C;
         case 24: // chiseled_sulfur
             return 0xBCAD5C;
+        case 25: // polished_calcite
+            return 0xD9DAD9;
+        case 26: // polished_calcite_bricks
+            return 0xD4D5D5;
+        case 27: // chiseled_packed_ice
+            return 0x89A8EE;
+        case 28: // chiseled_soulshale
+            return 0x214E4F;
+        case 29: // packed_ice_bricks
+            return 0x85A6ED;
+        case 30: // snow_bricks
+            return 0xEEF9F9;
         }
 
     case BLOCK_GLASS:
@@ -3991,7 +4059,7 @@ unsigned int GetBlockDataColor(int type, int dataVal)
         }
 
     case BLOCK_COBBLESTONE_WALL:
-        switch (dataVal & 0x1f) {
+        switch (dataVal & 0x3f) {
         default:
         case 0:
             return gBlockDefinitions[type].color;
@@ -4057,6 +4125,16 @@ unsigned int GetBlockDataColor(int type, int dataVal)
             return 0xBDAD5C;
         case 31: // sulfur_bricks
             return 0xBCAB5C;
+        case 32: // calcite
+            return 0xDFE0DD;
+        case 33: // polished_calcite
+            return 0xD9DAD9;
+        case 34: // polished_calcite_bricks
+            return 0xD4D5D5;
+        case 35: // packed_ice_bricks
+            return 0x85A6ED;
+        case 36: // snow_bricks
+            return 0xEEF9F9;
         }
 
     case BLOCK_PRISMARINE:
@@ -4359,6 +4437,8 @@ unsigned int GetBlockDataColor(int type, int dataVal)
             return 0x909143;
         case 2:	// block of stripped bamboo
             return 0xB8A44D;
+        case 3:	// calcite pillar
+            return 0xD9DAD8;
         }
 
     case BLOCK_SUSPICIOUS_GRAVEL:
@@ -4621,7 +4701,7 @@ unsigned int GetBlockDataColor(int type, int dataVal)
         }
 
     case BLOCK_POINTED_DRIPSTONE:
-        switch (dataVal & BIT_16)
+        switch (dataVal & (BIT_16 | BIT_32))
         {
         default:
             assert(0);
@@ -4629,8 +4709,15 @@ unsigned int GetBlockDataColor(int type, int dataVal)
             return gBlockDefinitions[type].color;
         case BIT_16:
             return 0xB8AC5F;
+        case BIT_32:    // icicle
+            return 0x9EBCF8;
         }
         break;
+
+    case BLOCK_FROSTED_ICE:
+        if (dataVal & BIT_16)   // brittle ice
+            return 0x92B7FD;
+        return gBlockDefinitions[type].color;
 
     default:
         // Everything else
@@ -5763,7 +5850,6 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         break;
     case BLOCK_NETHER_WART:
     case BLOCK_STONE_BRICKS:
-    case BLOCK_FROSTED_ICE:
     case BLOCK_GLAZED_TERRACOTTA:
     case BLOCK_GLAZED_TERRACOTTA + 1:
     case BLOCK_GLAZED_TERRACOTTA + 2:
@@ -5791,6 +5877,15 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         if (dataVal < 4)
         {
             addBlock = 1;
+        }
+        break;
+    case BLOCK_FROSTED_ICE:
+        // uses 0-3, and 4-7 for brittle ice's ages 0-3, BIT_16
+        if (dataVal < 8)
+        {
+            addBlock = 1;
+            if (dataVal >= 4)
+                finalDataVal = BIT_16 | (dataVal - 4);
         }
         break;
     case BLOCK_STRUCTURE_BLOCK:
@@ -5911,8 +6006,12 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         if (dataVal < 5 || (dataVal >= 8 && dataVal <= 12))
         {
             addBlock = 1;
-            // and sulfur_spike version:
-            addDiagonalBlocksToMap(32, y, type, dataVal, finalDataVal, typeHighBit, block);
+            // and sulfur_spike (+16) and icicle (+32) versions:
+            addDiagonalBlocksToMap(45, y, type, dataVal, finalDataVal, typeHighBit, block);
+            // and attached icicles
+            neighborIndex = BLOCK_INDEX(7 + (type % 2) * 8, y, 7 + (dataVal % 2) * 8);
+            block->grid[neighborIndex] = (unsigned char)type;
+            block->data[neighborIndex] = (unsigned short)(finalDataVal | BIT_32 | 0x80 | typeHighBit);
         }
         break;
 
@@ -6078,6 +6177,11 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
     case BLOCK_GREEN_WOOL_STAIRS:
     case BLOCK_RED_WOOL_STAIRS:
     case BLOCK_BLACK_WOOL_STAIRS:
+    case BLOCK_CALCITE_STAIRS:
+    case BLOCK_POLISHED_CALCITE_STAIRS:
+    case BLOCK_POLISHED_CALCITE_BRICK_STAIRS:
+    case BLOCK_PACKED_ICE_BRICK_STAIRS:
+    case BLOCK_SNOW_BRICK_STAIRS:
         // uses 0-7 - TODO we could someday add more blocks to neighbor the others, in order to show the stairs' "step block trim" feature of week 39
         if (dataVal < 8)
         {
@@ -6465,10 +6569,15 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         break;
 
     case BLOCK_CRIMSON_DOUBLE_SLAB:
-        // double slabs don't have an 0x8 bit that means anything; 6 doubles are above 0xf
+        // double slabs don't have an 0x8 bit that means anything; 7 doubles are above 0xf, and 5 above 0x1f
         if (dataVal < 8) {
             addBlock = 1;
-            addDiagonalBlocksToMap(16+6, y, type, dataVal, finalDataVal, typeHighBit, block);
+            addDiagonalBlocksToMap(16+7, y, type, dataVal, finalDataVal, typeHighBit, block);
+            if (dataVal < 5) {
+                neighborIndex = BLOCK_INDEX(6 + (type % 2) * 8, y, 6 + (dataVal % 2) * 8);
+                block->grid[neighborIndex] = (unsigned char)type;
+                block->data[neighborIndex] = (unsigned short)(finalDataVal | BIT_32 | typeHighBit);
+            }
         }
         break;
     case BLOCK_CRIMSON_SLAB:
@@ -6480,6 +6589,12 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
             // TYPE_HIGH_BIT1 is redundant with typeHighBit here (these neighbor types are always > 255,
             // so both terms agree), kept only because typeHighBit already covers the promotion.
             block->data[neighborIndex] = (unsigned short)(finalDataVal | BIT_16 | typeHighBit);
+        }
+        if ((dataVal & 0x7) < 5) {
+            // and the BIT_32 ones, 26.4's, diagonally SE of that
+            neighborIndex = BLOCK_INDEX(6 + (type % 2) * 8, y, 6 + (dataVal % 2) * 8);
+            block->grid[neighborIndex] = (unsigned char)type;
+            block->data[neighborIndex] = (unsigned short)(finalDataVal | BIT_32 | typeHighBit);
         }
         break;
 
@@ -6498,7 +6613,9 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         break;
 
     case BLOCK_AMETHYST_BUD:
-        if (dataVal < 4) {
+    case BLOCK_ICE_CRYSTAL:
+        // the four sizes of amethyst bud; ice crystals have just the one
+        if (dataVal < ((origType == BLOCK_ICE_CRYSTAL) ? 1 : 4)) {
             addBlock = 1;
 
             // add the five other variants around a block of stone
@@ -6508,23 +6625,23 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
 
             neighborIndex = BLOCK_INDEX(3 + (type % 2) * 8, y + 1, 4 + (dataVal % 2) * 8);
             block->grid[neighborIndex] = (unsigned char)type;
-            block->data[neighborIndex] = (unsigned char)(dataVal + (4 << 2)) | TYPE_PROMOTE_256;
+            block->data[neighborIndex] = (unsigned short)((dataVal + (4 << 2)) | typeHighBit);
 
             neighborIndex = BLOCK_INDEX(5 + (type % 2) * 8, y+1, 4 + (dataVal % 2) * 8);
             block->grid[neighborIndex] = (unsigned char)type;
-            block->data[neighborIndex] = (unsigned char)(dataVal + (5 << 2)) | TYPE_PROMOTE_256;
+            block->data[neighborIndex] = (unsigned short)((dataVal + (5 << 2)) | typeHighBit);
 
             neighborIndex = BLOCK_INDEX(4 + (type % 2) * 8, y+1, 3 + (dataVal % 2) * 8);
             block->grid[neighborIndex] = (unsigned char)type;
-            block->data[neighborIndex] = (unsigned char)(dataVal + (2 << 2)) | TYPE_PROMOTE_256;
+            block->data[neighborIndex] = (unsigned short)((dataVal + (2 << 2)) | typeHighBit);
 
             neighborIndex = BLOCK_INDEX(4 + (type % 2) * 8, y+1, 5 + (dataVal % 2) * 8);
             block->grid[neighborIndex] = (unsigned char)type;
-            block->data[neighborIndex] = (unsigned char)(dataVal + (3 << 2)) | TYPE_PROMOTE_256;
+            block->data[neighborIndex] = (unsigned short)((dataVal + (3 << 2)) | typeHighBit);
 
             neighborIndex = BLOCK_INDEX(4 + (type % 2) * 8, y+2, 4 + (dataVal % 2) * 8);
             block->grid[neighborIndex] = (unsigned char)type;
-            block->data[neighborIndex] = (unsigned char)(dataVal + (1 << 2)) | TYPE_PROMOTE_256;
+            block->data[neighborIndex] = (unsigned short)((dataVal + (1 << 2)) | typeHighBit);
         }
         break;
     case BLOCK_CANDLE:
@@ -7466,6 +7583,12 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         neighborIndex = BLOCK_INDEX(7 + (type % 2) * 8, y, 7 + (dataVal % 2) * 8);
         block->grid[neighborIndex] = (unsigned char)type;
         block->data[neighborIndex] = (unsigned short)(dataVal | BIT_16 | typeHighBit);
+        if (dataVal < 5) {
+            // 32 through 36, 26.4's, just a post
+            neighborIndex = BLOCK_INDEX(1 + (type % 2) * 8, y, 7 + (dataVal % 2) * 8);
+            block->grid[neighborIndex] = (unsigned char)type;
+            block->data[neighborIndex] = (unsigned short)(dataVal | BIT_32 | typeHighBit);
+        }
         break;
     case BLOCK_REDSTONE_WIRE:
         // this one is specialized: dataVal just says where to put neighbors, NSEW
@@ -7643,8 +7766,8 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         break;
 
     case BLOCK_HAY:
-        // uses 0-2,4-6,8-10
-        if (dataVal < 11 && (dataVal%4 != 3)) {
+        // uses 0-3,4-7,8-11: hay, bamboo, stripped bamboo, calcite pillar, along each axis
+        if (dataVal < 12) {
             addBlock = 1;
         }
         break;
@@ -7996,7 +8119,7 @@ void testBlock(WorldBlock* block, int origType, int y, int dataVal)
         {
             // always add the block, since we know we're above 16
             addBlock = 1;
-            addDiagonalBlocksToMap(25, y, type, dataVal, finalDataVal, typeHighBit, block);
+            addDiagonalBlocksToMap(31, y, type, dataVal, finalDataVal, typeHighBit, block);
         }
         break;
 

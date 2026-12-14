@@ -39,6 +39,9 @@ THE POSSIBILITY OF SUCH DAMAGE.
 // here as a static cap so the registry binary blob has a fixed sizeof. Bump this if NUM_TRANS
 // grows past it.
 #define NUM_CULL_ENTRIES    NUM_TRANS
+// A scheme is saved with one entry per BlockTranslations[] row, so its size changes when rows are added. From 26.3's 1296 rows on, new rows
+// are only added at the end of the table, so a scheme saved with at least this many entries still lines up: the newer rows it lacks are shown.
+#define NUM_CULL_ENTRIES_COMPATIBLE 1296
 
 typedef struct
 {

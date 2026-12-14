@@ -231,7 +231,7 @@ BlockDefinition gBlockDefinitions[NUM_BLOCKS_DEFINED] = {
     { /* 136 */ "Jungle Stairs",          		0xB1805C, 1.000f, 0xff7711, 0xff7711, 0.12345f,   7,12, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },    //88
     { /* 137 */ "Command Block",          		0xB28B79, 1.000f, 0xff7711, 0xff7711, 0.12345f,  10,24, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR },	//89
     { /* 138 */ "Beacon",                 		0x9CF2ED, 0.800f, 0xff7711, 0xff7711, 0.12345f,  11,14, 0x00, BLF_ALMOST_WHOLE | BLF_CUTOUTS | BLF_TRUE_GEOMETRY | BLF_EMITTER },	//8A/138 - it's a whole block sorta, it doesn't attach to fences or block wires
-    { /* 139 */ "Cobblestone Wall",       		0x828282, 1.000f, 0xff7711, 0xff7711, 0.12345f,   0, 1, 0x1f, BLF_MIDDLER | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },   //8B
+    { /* 139 */ "Cobblestone Wall",       		0x828282, 1.000f, 0xff7711, 0xff7711, 0.12345f,   0, 1, 0x3f, BLF_MIDDLER | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },   //8B
     { /* 140 */ "Flower Pot",             		0x7C4536, 1.000f, 0xff7711, 0xff7711, 0.12345f,  10,11, 0xff, BLF_SMALL_MIDDLER | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_DNE_FLUID },   //8C
     { /* 141 */ "Carrot",                 		0x056B05, 1.000f, 0xff7711, 0xff7711, 0.12345f,  11,12, 0x00, BLF_FLATTEN | BLF_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID },	//8d/141
     { /* 142 */ "Potato",                 		0x00C01B, 1.000f, 0xff7711, 0xff7711, 0.12345f,  15,12, 0x00, BLF_FLATTEN | BLF_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID },	//8e/142
@@ -306,7 +306,7 @@ BlockDefinition gBlockDefinitions[NUM_BLOCKS_DEFINED] = {
     { /* 209 */ "End Gateway",            		0x1A1828, 1.000f, 0xff7711, 0xff7711, 0.12345f,   8,11, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR | BLF_EMITTER },
     { /* 210 */ "Repeating Command Block",		0x8577B2, 1.000f, 0xff7711, 0xff7711, 0.12345f,  14,24, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR },
     { /* 211 */ "Chain Command Block",    		0x8AA59A, 1.000f, 0xff7711, 0xff7711, 0.12345f,   2,25, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR },
-    { /* 212 */ "Frosted Ice",            		0x81AFFF, 0.613f, 0xff7711, 0xff7711, 0.12345f,   6,25, 0x00, BLF_WHOLE | BLF_TRANSPARENT },
+    { /* 212 */ "Frosted Ice",            		0x81AFFF, 0.613f, 0xff7711, 0xff7711, 0.12345f,   6,25, 0x10, BLF_WHOLE | BLF_TRANSPARENT },    // and brittle ice, BIT_16
     { /* 213 */ "Magma Block",            		0x9D4E1D, 1.000f, 0xff7711, 0xff7711, 0.12345f,   0,26, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR | BLF_EMITTER },
     { /* 214 */ "Nether Wart Block",      		0x770C0D, 1.000f, 0xff7711, 0xff7711, 0.12345f,   1,26, 0x01, BLF_WHOLE | BLF_FENCE_NEIGHBOR },
     { /* 215 */ "Red Nether Bricks",       		0x470709, 1.000f, 0xff7711, 0xff7711, 0.12345f,   2,26, 0x00, BLF_WHOLE | BLF_FENCE_NEIGHBOR },
@@ -460,8 +460,8 @@ BlockDefinition gBlockDefinitions[NUM_BLOCKS_DEFINED] = {
     { /* 357 */ "Pale Oak Trapdoor",     		0xE8DFDD, 1.000f, 0xff7711, 0xff7711, 0.12345f, 10, 67, 0x00, BLF_MIDDLER | BLF_ENTRANCE | BLF_FLATTEN | BLF_CUTOUTS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_MAYWATERLOG },
     { /* 358 */ "Pale Hanging Moss",  	    	0x2D6D68, 1.000f, 0xff7711, 0xff7711, 0.12345f,  1, 68, 0x00, BLF_FLATTEN | BLF_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID },
     { /* 359 */ "Pale Moss Carpet",             0x37333D, 1.000f, 0xff7711, 0xff7711, 0.12345f, 13, 67, 0x00, BLF_FLATTEN | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_DNE_FLUID | BLF_CUTOUTS | BLF_OFFSET },
-    { /* 360 */ "Double Crimson Slab",   		0x693249, 1.000f, 0xff7711, 0xff7711, 0.12345f,  8, 43, 0x17, BLF_WHOLE | BLF_FENCE_NEIGHBOR | BLF_LAME_WATERLOG | BLF_MAYWATERLOG }, // bizarrely, may waterlog, though pretty pointless; important for instancing
-    { /* 361 */ "Crimson Slab",				    0x693249, 1.000f, 0xff7711, 0xff7711, 0.12345f,  8, 43, 0x17, BLF_HALF | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG }, // TODO: all slabs could be compressed even more, putting 32 slabs for a slab type, I believe. Only uses bits 0x8 and waterlog.
+    { /* 360 */ "Double Crimson Slab",   		0x693249, 1.000f, 0xff7711, 0xff7711, 0.12345f,  8, 43, 0x37, BLF_WHOLE | BLF_FENCE_NEIGHBOR | BLF_LAME_WATERLOG | BLF_MAYWATERLOG }, // bizarrely, may waterlog, though pretty pointless; important for instancing
+    { /* 361 */ "Crimson Slab",				    0x693249, 1.000f, 0xff7711, 0xff7711, 0.12345f,  8, 43, 0x37, BLF_HALF | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG }, // TODO: all slabs could be compressed even more, putting 32 slabs for a slab type, I believe. Only uses bits 0x8 and waterlog.
     { /* 362 */ "Soul Torch",					0x64B4B7, 1.000f, 0xff7711, 0xff7711, 0.12345f, 11, 42, 0x00, BLF_MIDDLER | BLF_FLATTEN | BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_EMITTER | BLF_DNE_FLUID },	// should be BLF_EMITTER, flatten torches only if sides get flattened, too
     { /* 363 */ "Weeping Vines",		  		0x656963, 1.000f, 0xff7711, 0xff7711, 0.12345f, 15, 43, 0x23, BLF_FLATTEN | BLF_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID | BLF_MAYWATERLOG },    // hanging roots may waterlog
     { /* 364 */ "Iron Chain",	           		0x3E4453, 1.000f, 0xff7711, 0xff7711, 0.12345f, 12, 46, 0x33, BLF_SMALL_MIDDLER | BLF_TRUE_GEOMETRY | BLF_CUTOUTS | BLF_MAYWATERLOG },    // removed | BLF_FLATTEN_SMALL - seemed debatable
@@ -491,7 +491,7 @@ BlockDefinition gBlockDefinitions[NUM_BLOCKS_DEFINED] = {
     { /* 387 */ "Lit White Candle",            	0xF9E6B6, 1.000f, 0xff7711, 0xff7711, 0.12345f,  0, 48, 0x30, BLF_SMALL_MIDDLER | BLF_TRUE_GEOMETRY | BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID | BLF_EMITTER },    // note lit candles should never waterlog, as they'd go out
     { /* 388 */ "Block of Amethyst",            0x8C67C2, 1.000f, 0xff7711, 0xff7711, 0.12345f,  0, 49, 0x3f, BLF_WHOLE | BLF_FENCE_NEIGHBOR },
     { /* 389 */ "Small Amethyst Bud",   		0xA982CD, 1.000f, 0xff7711, 0xff7711, 0.12345f,  1, 49, 0x03, BLF_FLATTEN | BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_EMITTER | BLF_MAYWATERLOG },    // could be a BLF_BILLBOARD?
-    { /* 390 */ "Pointed Dripstone",            0x846A5B, 1.000f, 0xff7711, 0xff7711, 0.12345f,  9, 49, 0x10, BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_MAYWATERLOG },    // and sulfur_spike
+    { /* 390 */ "Pointed Dripstone",            0x846A5B, 1.000f, 0xff7711, 0xff7711, 0.12345f,  9, 49, 0x30, BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_MAYWATERLOG },    // and sulfur_spike (BIT_16), icicle (BIT_32)
     { /* 391 */ "Cut Copper Stairs",            0xC16D53, 1.000f, 0xff7711, 0xff7711, 0.12345f,  9, 50, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
     { /* 392 */ "Exposed Cut Copper Stairs",    0x9E7B67, 1.000f, 0xff7711, 0xff7711, 0.12345f, 10, 50, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
     { /* 393 */ "Weathered Cut Copper Stairs",  0x6F936E, 1.000f, 0xff7711, 0xff7711, 0.12345f, 11, 50, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
@@ -670,4 +670,10 @@ BlockDefinition gBlockDefinitions[NUM_BLOCKS_DEFINED] = {
     { /* 558 */ "Straw Bed",                    0xC2A542, 1.000f, 0xff7711, 0xff7711, 0.12345f, 28,  0, 0x00, BLF_MIDDLER | BLF_CUTOUTS | BLF_TRUE_GEOMETRY | BLF_3D_BIT },
     { /* 559 */ "Red Shrub",                    0x7A2316, 1.000f, 0xff7711, 0xff7711, 0.12345f,  7, 79, 0x00, BLF_FLATTEN | BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_DNE_FLUID },	// like dead bush, or bush, but cannot be put in a flower pot
     { /* 560 */ "Cushion",                      0xEEEEEE, 1.000f, 0xff7711, 0xff7711, 0.12345f, 16, 12, 0x0F, BLF_MIDDLER | BLF_FLATTEN | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_DNE_FLUID },	// entity; color in bits 0xF, as for wool. Not very large, but can be 3d printed, so calling it a BLF_MIDDLER
+    { /* 561 */ "Calcite Stairs",               0xDFE0DD, 1.000f, 0xff7711, 0xff7711, 0.12345f,  6, 49, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
+    { /* 562 */ "Polished Calcite Stairs",      0xD9DAD9, 1.000f, 0xff7711, 0xff7711, 0.12345f, 17,  1, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
+    { /* 563 */ "Polished Calcite Brick Stairs",0xD4D5D5, 1.000f, 0xff7711, 0xff7711, 0.12345f, 18,  1, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
+    { /* 564 */ "Packed Ice Brick Stairs",      0x85A6ED, 1.000f, 0xff7711, 0xff7711, 0.12345f,  6,  8, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
+    { /* 565 */ "Snow Brick Stairs",            0xEEF9F9, 1.000f, 0xff7711, 0xff7711, 0.12345f,  5, 33, 0x00, BLF_STAIRS | BLF_TRUE_GEOMETRY | BLF_3D_BIT | BLF_3D_BIT_GLUE | BLF_MAYWATERLOG },
+    { /* 566 */ "Ice Crystal",                  0xA5C4FC, 1.000f, 0xff7711, 0xff7711, 0.12345f, 21,  1, 0x00, BLF_FLATTEN | BLF_SMALL_BILLBOARD | BLF_CUTOUTS | BLF_EMITTER | BLF_MAYWATERLOG },    // like the amethyst cluster
 };

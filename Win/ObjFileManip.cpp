@@ -4665,6 +4665,7 @@ static int computeFlatFlags(int boxIndex)
         break;
 
     case BLOCK_AMETHYST_BUD:
+    case BLOCK_ICE_CRYSTAL:
         switch ((gBoxData[boxIndex].data & 0x1c) >> 2)
         {
         case 0: // pointing down
@@ -5201,7 +5202,6 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
     case BLOCK_DEAD_CORAL:
     case BLOCK_SWEET_BERRY_BUSH:
     case BLOCK_WEEPING_VINES:
-    case BLOCK_POINTED_DRIPSTONE:
     case BLOCK_CAVE_VINES:
     case BLOCK_CAVE_VINES_LIT:
     case BLOCK_TORCHFLOWER_CROP:
@@ -6218,7 +6218,7 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
         // which posts are needed: NSEW. Brute-force it.
 
         // TODO: get more subtle, like glass panes, and generate only the faces needed. Right now there's overlap at corners, for example.
-        switch (dataVal & 0x1f)
+        switch (dataVal & 0x3f)
         {
         default:
             assert(0);
@@ -6322,6 +6322,21 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
             break;
         case 31: // sulfur_bricks
             swatchLoc = SWATCH_INDEX(10, 78);
+            break;
+        case 32: // calcite
+            swatchLoc = SWATCH_INDEX(6, 49);
+            break;
+        case 33: // polished_calcite
+            swatchLoc = TILE_TO_SWATCH(17, 1);
+            break;
+        case 34: // polished_calcite_bricks
+            swatchLoc = TILE_TO_SWATCH(18, 1);
+            break;
+        case 35: // packed_ice_bricks
+            swatchLoc = SWATCH_INDEX(6, 8);
+            break;
+        case 36: // snow_bricks
+            swatchLoc = SWATCH_INDEX(5, 33);
             break;
         }
 
@@ -7445,6 +7460,11 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
     case BLOCK_GREEN_WOOL_STAIRS:
     case BLOCK_RED_WOOL_STAIRS:
     case BLOCK_BLACK_WOOL_STAIRS:
+    case BLOCK_CALCITE_STAIRS:
+    case BLOCK_POLISHED_CALCITE_STAIRS:
+    case BLOCK_POLISHED_CALCITE_BRICK_STAIRS:
+    case BLOCK_PACKED_ICE_BRICK_STAIRS:
+    case BLOCK_SNOW_BRICK_STAIRS:
         // set texture
         switch (type)
         {
@@ -7924,7 +7944,7 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
             break;
 
         case BLOCK_CRIMSON_SLAB:
-            switch (dataVal & 0x17)
+            switch (dataVal & 0x37)
             {
             default: // normal log
                 assert(0);
@@ -7974,6 +7994,22 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
                 break;
             case BIT_16 | 6: // poplar_slab
                 topSwatchLoc = bottomSwatchLoc = sideSwatchLoc = SWATCH_INDEX(15, 79);
+                break;
+            case BIT_32 | 0: // calcite_slab
+                topSwatchLoc = bottomSwatchLoc = sideSwatchLoc = SWATCH_INDEX(6, 49);
+                break;
+            case BIT_32 | 1: // polished_calcite_slab: its sides have their own texture
+                topSwatchLoc = bottomSwatchLoc = TILE_TO_SWATCH(17, 1);
+                sideSwatchLoc = TILE_TO_SWATCH(19, 1);
+                break;
+            case BIT_32 | 2: // polished_calcite_brick_slab
+                topSwatchLoc = bottomSwatchLoc = sideSwatchLoc = TILE_TO_SWATCH(18, 1);
+                break;
+            case BIT_32 | 3: // packed_ice_brick_slab
+                topSwatchLoc = bottomSwatchLoc = sideSwatchLoc = SWATCH_INDEX(6, 8);
+                break;
+            case BIT_32 | 4: // snow_brick_slab
+                topSwatchLoc = bottomSwatchLoc = sideSwatchLoc = SWATCH_INDEX(5, 33);
                 break;
             }
             break;
@@ -14862,7 +14898,71 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
 
         break; // saveBillboardOrGeometry
 
+    case BLOCK_POINTED_DRIPSTONE:						// saveBillboardOrGeometry
+        if (!(dataVal & BIT_32)) {
+            // pointed dripstone and sulfur spike
+            return saveBillboardFaces(boxIndex, type, BB_FULL_CROSS);
+        }
+        else {
+            // Icicle: Minecraft's template_icicle model, two planes crossing on the diagonals, each turned 45 degrees about Y (without
+            // "rescale"), or, attached (dataVal 0x80), template_icicle_base, which adds a thin frame: a top and four sides, 0.1 pixel thick,
+            // as in its JSON. Unlike pointed dripstone, icicles are not offset randomly. The same textures serve both directions: pointing up
+            // (vertical_direction up, dataVal 0x8 not set), the blockstate turns the model by "z" 180 or, attached, by "x" 180. (A turn by z 180
+            // is the same as one by x 180 and then y 180.)
+            // Bits 0x7 are the thickness: tip, tip_merge, frustum, middle, base.
+            static const int icicleCross[5][2] = { { 22, 1 }, { 23, 1 }, { 16, 2 }, { 17, 2 }, { 18, 2 } };
+            int icicleThickness = dataVal & 0x7;
+            if (icicleThickness > 4) {
+                assert(0);
+                icicleThickness = 0;
+            }
+            int icicleCrossLoc = TILE_TO_SWATCH(icicleCross[icicleThickness][0], icicleCross[icicleThickness][1]);
+            int icicleSideLoc = TILE_TO_SWATCH(19, 2);
+            int icicleTopLoc = TILE_TO_SWATCH(20, 2);
+            bool icicleAttached = (dataVal & 0x80) != 0;
+            bool iciclePointsDown = (dataVal & 0x8) != 0;
+            ModelElement icicleElements[] = {
+                // cross_1 and cross_2: each plane's other face is output only if billboards are doubled
+                { { -2.182f, 0.0f, 8.0f }, { 18.182f, 16.0f, 8.0f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_LO_Z, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleCrossLoc },
+                    { DIRECTION_BLOCK_SIDE_HI_Z, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 1, icicleCrossLoc }
+                }, 45.0f, { 8.0f, 8.0f, 8.0f }, 0, 0 },
+                { { 8.0f, 0.0f, -2.182f }, { 8.0f, 16.0f, 18.182f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_HI_X, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleCrossLoc },
+                    { DIRECTION_BLOCK_SIDE_LO_X, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 1, icicleCrossLoc }
+                }, 45.0f, { 8.0f, 8.0f, 8.0f }, 0, 0 },
+                // the frame of template_icicle_base: top, north, south, west, east
+                { { 0.0f, 15.9f, 0.0f }, { 16.0f, 16.0f, 16.0f }, 2, {
+                    { DIRECTION_BLOCK_TOP, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleTopLoc },
+                    { DIRECTION_BLOCK_BOTTOM, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleTopLoc }
+                } },
+                { { 0.0f, 0.0f, 0.0f }, { 16.0f, 16.0f, 0.1f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_LO_Z, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleSideLoc },
+                    { DIRECTION_BLOCK_SIDE_HI_Z, { 16.0f, 0.0f, 0.0f, 16.0f }, 0, 0, icicleSideLoc }
+                } },
+                { { 0.0f, 0.0f, 15.9f }, { 16.0f, 16.0f, 16.0f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_LO_Z, { 16.0f, 0.0f, 0.0f, 16.0f }, 0, 0, icicleSideLoc },
+                    { DIRECTION_BLOCK_SIDE_HI_Z, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleSideLoc }
+                } },
+                { { 0.0f, 0.0f, 0.0f }, { 0.1f, 16.0f, 16.0f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_HI_X, { 16.0f, 0.0f, 0.0f, 16.0f }, 0, 0, icicleSideLoc },
+                    { DIRECTION_BLOCK_SIDE_LO_X, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleSideLoc }
+                } },
+                { { 15.9f, 0.0f, 0.0f }, { 16.0f, 16.0f, 16.0f }, 2, {
+                    { DIRECTION_BLOCK_SIDE_HI_X, { 0.0f, 0.0f, 16.0f, 16.0f }, 0, 0, icicleSideLoc },
+                    { DIRECTION_BLOCK_SIDE_LO_X, { 16.0f, 0.0f, 0.0f, 16.0f }, 0, 0, icicleSideLoc }
+                } },
+            };
+            int icicleElementCount = icicleAttached ? 7 : 2;
+            if (iciclePointsDown)
+                retCode |= saveRotatedModel(boxIndex, type, dataVal, icicleCrossLoc, icicleElements, icicleElementCount, 0, 0, false);
+            else
+                retCode |= saveRotatedModel(boxIndex, type, dataVal, icicleCrossLoc, icicleElements, icicleElementCount, 180, icicleAttached ? 0 : 180, false);
+        }
+        break; // saveBillboardOrGeometry
+
     case BLOCK_AMETHYST_BUD:						// saveBillboardOrGeometry
+    case BLOCK_ICE_CRYSTAL:
     {
         // Minecraft's cross model, two planes crossing on the block's diagonals, each an element from pixel 0.8 to 15.2 turned
         // 45 degrees about Y and stretched by "rescale" to reach that far along the diagonal; then turned to point the way the bud
@@ -14874,7 +14974,8 @@ static int saveBillboardOrGeometry(int boxIndex, int type)
             assert(0);
             budFacing = 1;
         }
-        swatchLoc = TILE_TO_SWATCH(gBlockDefinitions[type].txrX, gBlockDefinitions[type].txrY) + (dataVal & 0x3);
+        // the ice crystal's model is the cross, too, like the amethyst cluster's; it has just the one size
+        swatchLoc = TILE_TO_SWATCH(gBlockDefinitions[type].txrX, gBlockDefinitions[type].txrY) + ((type == BLOCK_AMETHYST_BUD) ? (dataVal & 0x3) : 0);
         // each plane's other face is output only if billboards are doubled, as for other crossed planes
         ModelElement crossElements[] = {
             { { 0.8f, 0.0f, 8.0f }, { 15.2f, 16.0f, 8.0f }, 2, {
@@ -18507,6 +18608,11 @@ static int getFaceRect(int faceDirection, int boxIndex, int view3D, float faceRe
             case BLOCK_GREEN_WOOL_STAIRS:
             case BLOCK_RED_WOOL_STAIRS:
             case BLOCK_BLACK_WOOL_STAIRS:
+            case BLOCK_CALCITE_STAIRS:
+            case BLOCK_POLISHED_CALCITE_STAIRS:
+            case BLOCK_POLISHED_CALCITE_BRICK_STAIRS:
+            case BLOCK_PACKED_ICE_BRICK_STAIRS:
+            case BLOCK_SNOW_BRICK_STAIRS:
                 // TODO: Right now stairs are dumb: only the large rectangle of the base is returned.
                 // Returning the little block, which can further be trimmed to a cube, is a PAIN.
                 // This does mean the little stair block sides won't be deleted. Ah well.
@@ -23772,6 +23878,11 @@ static int lesserBlockCoversWholeFace(int faceDirection, int neighborBoxIndex, i
         case BLOCK_GREEN_WOOL_STAIRS:
         case BLOCK_RED_WOOL_STAIRS:
         case BLOCK_BLACK_WOOL_STAIRS:
+        case BLOCK_CALCITE_STAIRS:
+        case BLOCK_POLISHED_CALCITE_STAIRS:
+        case BLOCK_POLISHED_CALCITE_BRICK_STAIRS:
+        case BLOCK_PACKED_ICE_BRICK_STAIRS:
+        case BLOCK_SNOW_BRICK_STAIRS:
             switch (neighborDataVal & 0x3)
             {
             default:    // make compiler happy
@@ -24837,7 +24948,7 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
         // Outputting textured face
 
         int head, bottom, inside, outside, newFaceDirection, neighborType;  // cppcheck-suppress 398
-        int xoff, dir, dirBit, frontLoc, trimVal, xloc, yloc;  // cppcheck-suppress 398
+        int xoff, dir, dirBit, frontLoc, trimVal, endLoc, sideLoc;  // cppcheck-suppress 398
 
         // use the textures:
         // use the txrX and txrY to find which to go to.
@@ -24939,6 +25050,11 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
             if (dataVal & BIT_16)
             {
                 swatchLoc = SWATCH_INDEX(13, 78);
+            }
+            else if (dataVal & BIT_32)
+            {
+                // icicle tip
+                swatchLoc = TILE_TO_SWATCH(22, 1);
             }
             swatchLoc = getCompositeSwatch(swatchLoc, backgroundIndex, faceDirection, 0);
             break;
@@ -25787,6 +25903,24 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
                 break;
             case 24: // chiseled_sulfur
                 swatchLoc = SWATCH_INDEX(11, 78);
+                break;
+            case 25: // polished_calcite
+                swatchLoc = TILE_TO_SWATCH(17, 1);
+                break;
+            case 26: // polished_calcite_bricks
+                swatchLoc = TILE_TO_SWATCH(18, 1);
+                break;
+            case 27: // chiseled_packed_ice
+                swatchLoc = SWATCH_INDEX(7, 8);
+                break;
+            case 28: // chiseled_soulshale
+                swatchLoc = TILE_TO_SWATCH(20, 1);
+                break;
+            case 29: // packed_ice_bricks
+                swatchLoc = SWATCH_INDEX(6, 8);
+                break;
+            case 30: // snow_bricks
+                swatchLoc = SWATCH_INDEX(5, 33);
                 break;
             }
             break;
@@ -27541,8 +27675,8 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
             }
             break;
         case BLOCK_JUKEBOX:						// getSwatch
-            // the bottom is the side texture, as in Minecraft's jukebox model
-            SWATCH_SWITCH_SIDE_BOTTOM(faceDirection, 10, 4, 10, 4);
+            // 26.4 gave the jukebox its own bottom texture
+            SWATCH_SWITCH_SIDE_BOTTOM(faceDirection, 10, 4, 6, 33);
             break;
         case BLOCK_CAKE:						// getSwatch
             SWATCH_SWITCH_SIDE_BOTTOM(faceDirection, 10, 7, 12, 7);
@@ -27675,6 +27809,10 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
             }
             break;
         case BLOCK_FROSTED_ICE:						// getSwatch
+            if (dataVal & BIT_16) {
+                // brittle ice, its ages in a row as for frosted ice
+                swatchLoc = SWATCH_INDEX(5, 9);
+            }
             switch (dataVal & 0x3)
             {
             default:
@@ -28187,7 +28325,7 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
             break;
         case BLOCK_COBBLESTONE_WALL:						// getSwatch
             // TODO - this could be a subroutine, as it's exactly the same as for the other saveBillboardOrGeometry use of BLOCK_COBBLESTONE_WALL here.
-            switch (dataVal & 0x1f)
+            switch (dataVal & 0x3f)
             {
             default:
                 assert(0);
@@ -28291,6 +28429,21 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
                 break;
             case 31: // sulfur_bricks
                 swatchLoc = SWATCH_INDEX(10, 78);
+                break;
+            case 32: // calcite
+                swatchLoc = SWATCH_INDEX(6, 49);
+                break;
+            case 33: // polished_calcite
+                swatchLoc = TILE_TO_SWATCH(17, 1);
+                break;
+            case 34: // polished_calcite_bricks
+                swatchLoc = TILE_TO_SWATCH(18, 1);
+                break;
+            case 35: // packed_ice_bricks
+                swatchLoc = SWATCH_INDEX(6, 8);
+                break;
+            case 36: // snow_bricks
+                swatchLoc = SWATCH_INDEX(5, 33);
                 break;
             }
             break;
@@ -28438,6 +28591,8 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
 
         case BLOCK_HAY:						// getSwatch
         case BLOCK_PURPUR_PILLAR:
+            endLoc = swatchLoc;
+            sideLoc = -1;
             switch (type)
             {
             default: // make compiler happy
@@ -28448,54 +28603,57 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
                     assert(0);
                 case 0:
                     // top, minus 1 for side
-                    xloc = 10;
-                    yloc = 15;
+                    endLoc = SWATCH_INDEX(10, 15);
                     break;
                 case 1: // bamboo block top
-                    xloc = 6;
-                    yloc = 60;
+                    endLoc = SWATCH_INDEX(6, 60);
                     break;
                 case 2: // stripped bamboo block top
-                    xloc = 6;
-                    yloc = 61;
+                    endLoc = SWATCH_INDEX(6, 61);
+                    break;
+                case 3: // calcite pillar top; its side is not just to the left, as for the others
+                    endLoc = TILE_TO_SWATCH(16, 1);
+                    sideLoc = TILE_TO_SWATCH(23, 0);
                     break;
                 }
                 break;
             case BLOCK_PURPUR_PILLAR:
-                xloc = 2;
-                yloc = 24;
+                endLoc = SWATCH_INDEX(2, 24);
                 break;
             }
+            // the side is usually just to the left of the end
+            if (sideLoc < 0)
+                sideLoc = endLoc - 1;
             // Hay's and purpur's hay_block_horizontal and purpur_pillar_horizontal models turn their "up" end 180 degrees (the
             // bamboo blocks' models don't). Turned by "x" 90 (and, east-west, "y" 90), as with the quartz pillar, a side and,
             // north-south, the bottom are upside down.
-            rotatedEnd = (type == BLOCK_PURPUR_PILLAR) || ((dataVal & 0x3) == 0);
+            rotatedEnd = (type == BLOCK_PURPUR_PILLAR) || ((dataVal & 0x3) == 0) || ((dataVal & 0x3) == 3);
             // use data to figure out direction of pillar
             switch (dataVal & 0xc)  // bottom two bits are for different types of hay (bamboo)
             {
             default:
                 assert(0);
             case 0: // pillar vertical
-                SWATCH_SWITCH_SIDE_VERTICAL(faceDirection, xloc - 1, yloc, xloc, yloc);
+                swatchLoc = (faceDirection == DIRECTION_BLOCK_TOP || faceDirection == DIRECTION_BLOCK_BOTTOM) ? endLoc : sideLoc;
                 break;
             case 4: // pillar east-west
                 switch (faceDirection)
                 {
                 case DIRECTION_BLOCK_BOTTOM:
                 case DIRECTION_BLOCK_TOP:
-                    swatchLoc = SWATCH_INDEX(xloc - 1, yloc);
+                    swatchLoc = sideLoc;
                     if (uvIndices)
                         rotateIndices(localIndices, 90);
                     break;
                 case DIRECTION_BLOCK_SIDE_LO_Z:
                 case DIRECTION_BLOCK_SIDE_HI_Z:
-                    swatchLoc = SWATCH_INDEX(xloc - 1, yloc);
+                    swatchLoc = sideLoc;
                     if (uvIndices)
                         rotateIndices(localIndices, (rotatedEnd && faceDirection == DIRECTION_BLOCK_SIDE_LO_Z) ? 270 : 90);
                     break;
                 case DIRECTION_BLOCK_SIDE_LO_X:
                 case DIRECTION_BLOCK_SIDE_HI_X:
-                    swatchLoc = SWATCH_INDEX(xloc, yloc);
+                    swatchLoc = endLoc;
                     break;
                 }
                 break;
@@ -28504,19 +28662,19 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
                 {
                 case DIRECTION_BLOCK_BOTTOM:
                 case DIRECTION_BLOCK_TOP:
-                    swatchLoc = SWATCH_INDEX(xloc - 1, yloc);
+                    swatchLoc = sideLoc;
                     if (uvIndices && rotatedEnd && faceDirection == DIRECTION_BLOCK_BOTTOM)
                         rotateIndices(localIndices, 180);
                     break;
                 case DIRECTION_BLOCK_SIDE_LO_X:
                 case DIRECTION_BLOCK_SIDE_HI_X:
-                    swatchLoc = SWATCH_INDEX(xloc - 1, yloc);
+                    swatchLoc = sideLoc;
                     if (uvIndices)
                         rotateIndices(localIndices, (rotatedEnd && faceDirection == DIRECTION_BLOCK_SIDE_LO_X) ? 270 : 90);
                     break;
                 case DIRECTION_BLOCK_SIDE_LO_Z:
                 case DIRECTION_BLOCK_SIDE_HI_Z:
-                    swatchLoc = SWATCH_INDEX(xloc, yloc);
+                    swatchLoc = endLoc;
                     break;
                 }
                 break;
@@ -28898,7 +29056,7 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
 
         case BLOCK_CRIMSON_DOUBLE_SLAB:					// getSwatch
         case BLOCK_CRIMSON_SLAB:						// getSwatch
-            switch (dataVal & 0x17)
+            switch (dataVal & 0x37)
             {
             default: // normal log
                 assert(0);
@@ -28949,6 +29107,24 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
                 break;
             case BIT_16 | 6: // poplar
                 swatchLoc = SWATCH_INDEX(15, 79);
+                break;
+            case BIT_32 | 0: // calcite_slab
+                swatchLoc = SWATCH_INDEX(6, 49);
+                break;
+            case BIT_32 | 1: // polished_calcite_slab: as in its model, and polished_calcite_slab_double's, the sides have their own texture
+                if (faceDirection == DIRECTION_BLOCK_TOP || faceDirection == DIRECTION_BLOCK_BOTTOM)
+                    swatchLoc = TILE_TO_SWATCH(17, 1);
+                else
+                    swatchLoc = TILE_TO_SWATCH(19, 1);
+                break;
+            case BIT_32 | 2: // polished_calcite_brick_slab
+                swatchLoc = TILE_TO_SWATCH(18, 1);
+                break;
+            case BIT_32 | 3: // packed_ice_brick_slab
+                swatchLoc = SWATCH_INDEX(6, 8);
+                break;
+            case BIT_32 | 4: // snow_brick_slab
+                swatchLoc = SWATCH_INDEX(5, 33);
                 break;
             }
             break;
@@ -29470,6 +29646,9 @@ static int getSwatch(int type, int dataVal, int faceDirection, int backgroundInd
 
         case BLOCK_AMETHYST_BUD:
             swatchLoc += (dataVal & 0x3);
+            swatchLoc = getCompositeSwatch(swatchLoc, backgroundIndex, faceDirection, angle);
+            break;
+        case BLOCK_ICE_CRYSTAL:
             swatchLoc = getCompositeSwatch(swatchLoc, backgroundIndex, faceDirection, angle);
             break;
 
@@ -31013,6 +31192,10 @@ static float getEmitterLevel(int type, int dataVal, bool splitByBlockType, float
         else {
             emission = 5.0; // assume fully grown
         }
+        break;
+    case BLOCK_ICE_CRYSTAL:
+        // a soft light, level 4 (and too weak to melt ice)
+        emission = 4.0f;
         break;
     case BLOCK_CAVE_VINES_LIT:
         emission = 14.0f;
@@ -42153,6 +42336,7 @@ static bool faceCanTile(int faceId)
     case BLOCK_COLORED_CANDLE:
     case BLOCK_LIT_COLORED_CANDLE:
     case BLOCK_AMETHYST_BUD:
+    case BLOCK_ICE_CRYSTAL:
     case BLOCK_LIGHTNING_ROD:
     case BLOCK_WAXED_LIGHTNING_ROD:
     case BLOCK_SPORE_BLOSSOM:

@@ -102,7 +102,7 @@ retry after a moment.
 ### `gBlockDefinitions[NUM_BLOCKS_DEFINED]` (blockInfo.cpp / blockInfo.h)
 
 The static per-block-type table. Indexed by Mineways' internal block ID.
-`NUM_BLOCKS_DEFINED` is currently 561. Each row has color, alpha, swatch coords,
+`NUM_BLOCKS_DEFINED` is currently 567. Each row has color, alpha, swatch coords,
 class flags (`BLF_WHOLE`, `BLF_BILLBOARD`, `BLF_3D_BIT`, etc.). When adding a
 new block type:
 - Bump `NUM_BLOCKS_DEFINED` in `blockInfo.h`.
@@ -110,6 +110,10 @@ new block type:
 - Add the `BLOCK_*` enum value in `blockInfo.h`.
 
 ### `BlockTranslations[NUM_TRANS]` (nbt.cpp)
+
+**Add new rows at the end of the table.** A culling scheme is saved as one entry per row, by index, so a row inserted in the
+middle shifts every later scheme entry. Since 26.3's 1296 rows (`NUM_CULL_ENTRIES_COMPATIBLE` in CullingSchemes.h), rows are only
+appended, and schemes saved with fewer rows still load (the new rows default to shown).
 
 The (Minecraft-name → Mineways `(blockId, dataVal)`) table, `NUM_TRANS`
 rows. One row per distinct Minecraft block-state-name variant Mineways
@@ -245,6 +249,9 @@ On master, removing HIGH_BIT promotion will break >255 block IDs silently.
 - **`Win/defaultStates.h` is generated - do not edit it.** Run `tools/make_default_states.ps1 -OldWorld <26.2 Debug World> -NewWorld <26.3 Debug World>` after fully generating both
   debug worlds (fly to the far corners so every chunk exists). A block's default is the state the older world lists that the newer world does not list with properties. Redo this for
   each new Minecraft version that adds blocks with properties, and check the "note" lines it prints for blocks whose default it could not tell.
+  Last run: 26.2 vs 26.4 debug worlds (always use the 26.2 world as the old one: it is the last version that saves every state with its properties). A block that
+  gained a property (26.4 jukebox `playlist_mode`) falls back to the missing-combination rule; blocks whose only property's default value appears in no other state
+  (axis-only pillars, brittle ice `age`) are left out and rely on Mineways' zero/axis=y defaults.
 - All property variables are now reset at the start of every palette entry. Before, a stale `powered` from an earlier entry made a waterlogged campfire a soul campfire (both use
   0x8), depending on palette order, which differs between 26.2 and 26.3.
 - Testing: export the debug worlds' block layer (y 70) from both versions, then `tools/compare_debug_worlds.cs` (load with Add-Type) decodes each state from the chunks and compares its

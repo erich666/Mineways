@@ -1909,6 +1909,33 @@ BlockTranslator BlockTranslations[NUM_TRANS] = {
     { 0, 557,                            0, "shelf_mushroom", SHELF_MUSHROOM_PROP },
     { 0, 558,                            0, "straw_bed", STRAW_BED_PROP },
 
+    // 26.4 additions, https://minecraft.wiki/w/Java_Edition_26.4#Blocks
+    { 0,   1,             25, "polished_calcite", NO_PROP },
+    { 0,   1,             26, "polished_calcite_bricks", NO_PROP },
+    { 0,   1,             27, "chiseled_packed_ice", NO_PROP },
+    { 0,   1,             28, "chiseled_soulshale", NO_PROP },
+    { 0,   1,             29, "packed_ice_bricks", NO_PROP },
+    { 0,   1,             30, "snow_bricks", NO_PROP },
+    { 0, 170,              3, "calcite_pillar", AXIS_PROP },
+    { 0, 212,         BIT_16, "brittle_ice", AGE_PROP },     // age 0-3, as for frosted ice
+    { 0, 561,              0, "calcite_stairs", STAIRS_PROP },
+    { 0, 562,              0, "polished_calcite_stairs", STAIRS_PROP },
+    { 0, 563,              0, "polished_calcite_brick_stairs", STAIRS_PROP },
+    { 0, 564,              0, "packed_ice_brick_stairs", STAIRS_PROP },
+    { 0, 565,              0, "snow_brick_stairs", STAIRS_PROP },
+    { 0, 105,   TYPE_PROMOTE_256 | BIT_32 | 0, "calcite_slab", SLAB_PROP },
+    { 0, 105,   TYPE_PROMOTE_256 | BIT_32 | 1, "polished_calcite_slab", SLAB_PROP },
+    { 0, 105,   TYPE_PROMOTE_256 | BIT_32 | 2, "polished_calcite_brick_slab", SLAB_PROP },
+    { 0, 105,   TYPE_PROMOTE_256 | BIT_32 | 3, "packed_ice_brick_slab", SLAB_PROP },
+    { 0, 105,   TYPE_PROMOTE_256 | BIT_32 | 4, "snow_brick_slab", SLAB_PROP },
+    { 0, 139,             32, "calcite_wall", WALL_PROP },
+    { 0, 139,             33, "polished_calcite_wall", WALL_PROP },
+    { 0, 139,             34, "polished_calcite_brick_wall", WALL_PROP },
+    { 0, 139,             35, "packed_ice_brick_wall", WALL_PROP },
+    { 0, 139,             36, "snow_brick_wall", WALL_PROP },
+    { 0, 566,              0, "ice_crystal", AMETHYST_PROP },    // 3 bits for direction
+    { 0, 134,   TYPE_PROMOTE_256 | BIT_32, "icicle", DRIPSTONE_PROP },    // 5 thicknesses, vertical_direction: up/down, attached is 0x80
+
 };
 
 #define HASH_SIZE 1024
@@ -4141,8 +4168,10 @@ static const char* defaultStateProperties(const char* fullName)
     if (strcmp(name, "observer") == 0)
         return "facing=south,powered=false";
     if (strcmp(name, "end_rod") == 0 || strstr(name, "lightning_rod") != NULL || NAME_ENDS_WITH("shulker_box") ||
-        strcmp(name, "amethyst_cluster") == 0 || NAME_ENDS_WITH("_amethyst_bud"))
+        strcmp(name, "amethyst_cluster") == 0 || NAME_ENDS_WITH("_amethyst_bud") || strcmp(name, "ice_crystal") == 0)
         return "facing=up";
+    if (strcmp(name, "icicle") == 0)
+        return "attached=false,thickness=tip,vertical_direction=up,waterlogged=false";
     if (strcmp(name, "repeater") == 0)
         return "delay=1,facing=north,locked=false,powered=false";
     if (strcmp(name, "snow") == 0)
@@ -5390,6 +5419,10 @@ static int readPalette(int& returnCode, bfFile* pbf, int mcVersion, unsigned cha
                         else if (strcmp(token, "has_record") == 0) {
                             if (strcmp(value, "true") == 0) dataVal |= 0x01;
                         }
+                        // 26.4 jukebox: playlist_mode, also non-graphical, in bit 0x02
+                        else if (strcmp(token, "playlist_mode") == 0) {
+                            if (strcmp(value, "true") == 0) dataVal |= 0x02;
+                        }
 
                         // note_block: instrument 0..26, packed into bits 0x7C0 of dataVal by NOTE_BLOCK_PROP arm.
                         else if (strcmp(token, "instrument") == 0) {
@@ -6086,7 +6119,9 @@ static int readPalette(int& returnCode, bfFile* pbf, int mcVersion, unsigned cha
                 break;
             case DRIPSTONE_PROP:
                 // vertical_direction is 0x8 bit, and if "down" the value is set to 0x08 (up is 0x0)
-                dataVal = thickness | vertical_direction;
+                // An icicle's "attached" (it hangs from, or stands on, a solid block, so has its frame) is 0x80.
+                dataVal = thickness | vertical_direction | (attached ? 0x80 : 0);
+                attached = false;
                 break;
             case BIG_DRIPLEAF_PROP:
                 // bottommost bit is stem or not
@@ -7045,6 +7080,7 @@ static bool spongeParseStateString(const char* str, int* outType, int* outDataVa
         if (strcmp(k, "has_bottle_2") == 0) { if (strcmp(v, "true") == 0) dataVal |= 0x4; continue; }
         // BLOCK_JUKEBOX (84) is NO_PROP; has_record lives in bit 0x01 (mirror of world reader).
         if (strcmp(k, "has_record") == 0) { if (strcmp(v, "true") == 0) dataVal |= 0x1; continue; }
+        if (strcmp(k, "playlist_mode") == 0) { if (strcmp(v, "true") == 0) dataVal |= 0x2; continue; }
         // sculk_catalyst (shares BLOCK_CRYING_OBSIDIAN/344, NO_PROP) `bloom`, and TNT (TRULY_NO_PROP)
         // `unstable` both live in bit 0x02 — mirror of world reader; safe to share the bit since the
         // two blocks never coexist in the same BlockTranslations row lookup.
@@ -7481,6 +7517,10 @@ static bool spongeParseStateString(const char* str, int* outType, int* outDataVa
             }
             else if (strcmp(k, "vertical_direction") == 0) {
                 if (strcmp(v, "down") == 0) dataVal |= 0x8;
+            }
+            else if (strcmp(k, "attached") == 0) {
+                // icicle only
+                if (strcmp(v, "true") == 0) dataVal |= 0x80;
             }
             break;
 
@@ -9253,7 +9293,9 @@ int spongeBuildBlockStateString(int type, int dataVal, char* out, int outSize)
         case 3: thickness = "middle"; break;
         default: thickness = "base"; break;  // 4
         }
-        // Alphabetical: thickness < vertical_direction.
+        // Alphabetical: attached (icicle only, bit 0x80) < thickness < vertical_direction.
+        if (dataVal & BIT_32)
+            spongeAppendProp(props, (int)sizeof(props), &plen, &started, "attached", (dataVal & 0x80) ? "true" : "false");
         spongeAppendProp(props, (int)sizeof(props), &plen, &started, "thickness", thickness);
         spongeAppendProp(props, (int)sizeof(props), &plen, &started, "vertical_direction", (dataVal & 0x8) ? "down" : "up");
         break;
@@ -10089,6 +10131,9 @@ int spongeBuildBlockStateString(int type, int dataVal, char* out, int outSize)
     // bit 0x01. Non-graphical but preserved for .schem round-trip.
     if ((type & 0xFFF) == BLOCK_JUKEBOX) {
         spongeAppendProp(props, (int)sizeof(props), &plen, &started, "has_record", (dataVal & 0x1) ? "true" : "false");
+        // 26.4 property, written only when true (the default is false) so that older versions can still read the schematic
+        if (dataVal & 0x2)
+            spongeAppendProp(props, (int)sizeof(props), &plen, &started, "playlist_mode", "true");
     }
 
     // BLOCK_TNT (46) is TRULY_NO_PROP; shares its blockId with "target" via bit 0x01 (0=tnt,
